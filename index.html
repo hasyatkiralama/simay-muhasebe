@@ -653,6 +653,121 @@ body.light-mode .sm-date-arrow{color:#8aa0b4}
 }
 .acente-section-icon{font-size:14px}
 
+/* Hatırlatma ayrıntı penceresi + katman sırası */
+#modal-hat{z-index:110}
+#modal-sifre-onay{z-index:120}
+.hat-det{--hc:var(--teal2);background:var(--glass);border:1px solid var(--border);border-left:4px solid var(--hc);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.hat-det.hp0{--hc:var(--ink2)}.hat-det.hp1{--hc:var(--teal2)}.hat-det.hp2{--hc:var(--gold2)}.hat-det.hp3{--hc:var(--red2)}
+.hat-det.gecikmis{background:rgba(184,48,48,.08);border-color:rgba(248,113,113,.35);border-left-color:var(--red2)}
+.hat-det.tamam{opacity:.7}
+.hat-det-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.hat-det-t{font-size:16px;font-weight:700;color:var(--ink);word-break:break-word}
+.hat-det.tamam .hat-det-t{text-decoration:line-through}
+.hat-rozet{display:inline-block;border-radius:10px;padding:2px 10px;font-size:10px;font-weight:700;background:var(--glass2);color:var(--ink2)}
+.hat-rozet.gecikmis{background:rgba(184,48,48,.2);color:var(--red2)}
+.hat-rozet.bugun{background:rgba(190,138,32,.22);color:var(--gold2)}
+.hat-rozet.yaklasiyor{background:rgba(11,122,110,.22);color:var(--teal2)}
+.hat-rozet.tamam{background:rgba(34,197,94,.2);color:var(--green2)}
+.hat-det-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 18px;margin-bottom:10px}
+.hat-det-grid .l{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);font-weight:700;margin-bottom:2px}
+.hat-det-grid .v{font-size:12px;color:var(--ink);word-break:break-word}
+.hat-det-grid .v.tut{color:var(--gold2);font-weight:700;font-size:14px}
+.hat-det-not{background:var(--glass2);border-radius:8px;padding:9px 11px;font-size:12px;color:var(--ink);white-space:pre-wrap;word-break:break-word;margin-bottom:10px}
+.hat-det-act{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-top:10px;border-top:1px solid var(--border)}
+.hat-det-act select{background:var(--glass2);border:1px solid var(--border);border-radius:6px;color:var(--ink2);font-size:10px;padding:4px 6px;font-family:inherit}
+.hat-det-act select option{background:var(--bg2)}
+.hat-det-rez{background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.25);border-radius:8px;padding:8px 11px;font-size:11px;color:var(--ink);margin-bottom:10px}
+.hat-cell,.hat-chip{cursor:pointer}
+
+/* ══════════════════════════════════════════════════════
+   HATIRLATMA TAKVİMİ
+══════════════════════════════════════════════════════ */
+.hat-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.hat-in{background:var(--glass2);border:1px solid var(--border);border-radius:8px;padding:8px 11px;color:var(--ink);font-family:'DM Sans',sans-serif;font-size:11px;outline:none}
+.hat-in:focus{border-color:var(--teal2)}
+.hat-in option{background:var(--bg2)}
+#hat-q{min-width:210px;flex:1 1 210px;max-width:320px}
+.hat-chk{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink2);cursor:pointer;user-select:none}
+.hat-seg{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.hat-seg button{background:var(--glass);border:none;color:var(--ink2);padding:8px 14px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit}
+.hat-seg button.on{background:rgba(11,122,110,.22);color:var(--teal2)}
+#hat-hizli-bar:empty{display:none}
+.hat-hizli{display:inline-flex;align-items:center;gap:8px;background:rgba(11,122,110,.12);border:1px solid rgba(11,122,110,.3);color:var(--teal2);border-radius:20px;padding:5px 12px;font-size:11px;margin-bottom:12px}
+.hat-hizli button{background:none;border:none;color:inherit;cursor:pointer;font-size:12px}
+
+.hat-cal{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:16px}
+.hat-cal-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.hat-cal-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--ink)}
+.hat-cal-nav{display:flex;gap:6px;align-items:center}
+.hat-cal-nav button{background:var(--glass2);border:1px solid var(--border);border-radius:7px;padding:6px 12px;color:var(--ink2);cursor:pointer;font-size:12px;font-family:inherit}
+.hat-cal-nav button:hover{color:var(--ink);border-color:var(--teal2)}
+.hat-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.hat-dow{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);font-weight:700;text-align:center;padding:4px 0}
+.hat-cell{position:relative;min-height:88px;background:var(--glass);border:1px solid var(--border);border-radius:8px;padding:5px;cursor:pointer;overflow:hidden;transition:border-color .12s,background .12s}
+.hat-cell:hover{border-color:rgba(24,180,162,.45);background:var(--glass2)}
+.hat-cell.oth{opacity:.42}
+.hat-cell.wk .hat-dn{color:var(--ink2)}
+.hat-cell.today{border-color:var(--teal2);box-shadow:inset 0 0 0 1px var(--teal2)}
+.hat-cell.sel{background:rgba(11,122,110,.16);border-color:var(--teal2)}
+.hat-cell-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
+.hat-dn{font-size:11px;font-weight:700;color:var(--ink)}
+.hat-cell.today .hat-dn{background:var(--teal2);color:#fff;border-radius:10px;padding:0 6px}
+.hat-rezn{font-size:9px;color:var(--blue2);font-weight:700}
+.hat-plus{position:absolute;right:4px;bottom:3px;opacity:0;background:var(--teal);color:#fff;border:none;border-radius:50%;width:18px;height:18px;font-size:12px;line-height:18px;cursor:pointer;padding:0}
+.hat-cell:hover .hat-plus{opacity:1}
+.hat-chip{--hc:var(--teal2);font-size:9.5px;line-height:1.25;padding:2px 5px;margin-bottom:2px;border-radius:4px;border-left:3px solid var(--hc);background:rgba(255,255,255,.06);background:color-mix(in srgb,var(--hc) 16%,transparent);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hat-chip.hp0{--hc:var(--ink2)}.hat-chip.hp1{--hc:var(--teal2)}.hat-chip.hp2{--hc:var(--gold2)}.hat-chip.hp3{--hc:var(--red2)}
+.hat-chip.gecikmis{--hc:var(--red2);font-weight:600}
+.hat-chip.tamam{--hc:var(--ink3);text-decoration:line-through;opacity:.6}
+.hat-more{font-size:9px;color:var(--ink3);padding-left:4px}
+
+.hat-day{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:16px}
+.hat-day-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.hat-day-title{font-size:15px;font-weight:700;color:var(--ink)}
+.hat-day-sub{font-size:10px;color:var(--ink3);margin-top:2px}
+.hat-grp{margin-bottom:18px}
+.hat-grp-hd{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink2);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.hat-grp-hd .n{background:var(--glass2);border-radius:10px;padding:1px 8px;font-size:10px;letter-spacing:0}
+.hat-grp.g-gecikmis .hat-grp-hd{color:var(--red2)}
+.hat-grp.g-bugun .hat-grp-hd{color:var(--gold2)}
+
+.hat-item{--hc:var(--teal2);display:flex;gap:10px;align-items:flex-start;background:var(--glass);border:1px solid var(--border);border-left:4px solid var(--hc);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.hat-item.hp0{--hc:var(--ink2)}.hat-item.hp1{--hc:var(--teal2)}.hat-item.hp2{--hc:var(--gold2)}.hat-item.hp3{--hc:var(--red2)}
+.hat-item.gecikmis{background:rgba(184,48,48,.08);border-color:rgba(248,113,113,.35);border-left-color:var(--red2)}
+.hat-item.bugun{background:rgba(190,138,32,.09)}
+.hat-item.tamam{opacity:.6}
+.hat-item.tamam .hat-t{text-decoration:line-through}
+.hat-ok{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--hc);background:transparent;color:transparent;cursor:pointer;font-size:12px;line-height:18px;padding:0;margin-top:1px}
+.hat-ok:hover{background:var(--hc);color:#fff}
+.hat-item.tamam .hat-ok{background:var(--green2);border-color:var(--green2);color:#fff}
+.hat-main{flex:1 1 auto;min-width:0}
+.hat-t{font-size:13px;font-weight:600;color:var(--ink);word-break:break-word}
+.hat-meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:10.5px;color:var(--ink2)}
+.hat-meta .gor{font-weight:700}
+.hat-meta .gor.gecikmis{color:var(--red2)}.hat-meta .gor.bugun{color:var(--gold2)}.hat-meta .gor.yaklasiyor{color:var(--teal2)}
+.hat-meta .tut{color:var(--gold2);font-weight:700}
+.hat-not{margin-top:5px;font-size:11px;color:var(--ink2);white-space:pre-wrap;word-break:break-word}
+.hat-act{display:flex;gap:5px;align-items:center;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
+.hat-act select{background:var(--glass2);border:1px solid var(--border);border-radius:6px;color:var(--ink2);font-size:10px;padding:3px 4px;font-family:inherit;max-width:92px}
+.hat-act select option{background:var(--bg2)}
+.hat-empty{text-align:center;padding:26px 10px;color:var(--ink3);font-size:12px}
+.hat-quick{display:flex;flex-wrap:wrap;gap:6px}
+.hat-quick button{background:var(--glass2);border:1px solid var(--border);color:var(--ink2);border-radius:14px;padding:4px 10px;font-size:10.5px;cursor:pointer;font-family:inherit}
+.hat-quick button:hover{border-color:var(--teal2);color:var(--teal2)}
+.hat-dash{border-radius:14px;padding:14px 18px;margin-bottom:20px;border:1px solid rgba(190,138,32,.35);background:linear-gradient(135deg,rgba(190,138,32,.12),rgba(184,48,48,.08))}
+.hat-dash.kirmizi{border-color:rgba(248,113,113,.45)}
+.hat-dash-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.hat-dash-t{font-size:13px;font-weight:700;color:var(--ink)}
+.hat-dash-row{display:flex;gap:8px;align-items:center;font-size:12px;padding:4px 0;color:var(--ink2);border-top:1px solid var(--border)}
+.hat-dash-row b{color:var(--ink);font-weight:600}
+@media(max-width:680px){
+  .hat-cell{min-height:62px;padding:3px}
+  .hat-chip{font-size:8.5px;padding:1px 3px}
+  .hat-item{flex-wrap:wrap}
+  .hat-act{width:100%;justify-content:flex-start}
+  .hat-cal{padding:8px}
+}
+
 @media(max-width:960px){
   #sidebar{width:200px}
   .kpi-grid{grid-template-columns:repeat(2,1fr)}
@@ -911,6 +1026,10 @@ input:checked + .theme-slider:before{transform:translateX(18px);background:#fff}
     <div class="sb-item" data-page="rezervasyon">
       <span class="si">🗓</span>Rezervasyon Takvim
     </div>
+    <div class="sb-item" data-page="hatirlatma">
+      <span class="si">🔔</span>Hatırlatma Takvimi
+      <span class="sb-badge" id="badge-hat" style="display:none">0</span>
+    </div>
     <div class="sb-item" data-page="simay">
       <span class="si">⛵</span>Simay Tekneleri
       <span class="sb-badge" id="badge-simay">0</span>
@@ -1002,6 +1121,8 @@ input:checked + .theme-slider:before{transform:translateX(18px);background:#fff}
       </div>
     </div>
   </div>
+
+  <div id="dash-hat-uyari"></div>
 
   <div class="ph">
     <div class="ph-left">
@@ -1109,6 +1230,44 @@ input:checked + .theme-slider:before{transform:translateX(18px);background:#fff}
 </div>
 
 <!-- ───── SİMAY TEKNELERİ ───── -->
+<!-- ───── HATIRLATMA TAKVİMİ ───── -->
+<div class="page" id="page-hatirlatma">
+  <div class="ph">
+    <div class="ph-left"><h2>Hatırlatma Takvimi</h2><p id="hat-sub">Ödeme, fatura ve işlem hatırlatmaları</p></div>
+    <div class="ph-actions">
+      <button class="btn btn-ghost" onclick="hatExportICS()" title="Google / Apple / Outlook Takvim'e aktar">📆 Takvime Aktar (.ics)</button>
+      <button class="btn btn-teal" onclick="hatYeni()">＋ Yeni Hatırlatma</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid" id="hat-kpis"></div>
+
+  <div class="hat-toolbar">
+    <div class="hat-seg">
+      <button id="hat-m-takvim" onclick="hatMod('takvim')">🗓 Takvim</button>
+      <button id="hat-m-liste" onclick="hatMod('liste')">☰ Liste</button>
+    </div>
+    <input type="text" id="hat-q" class="hat-in" placeholder="🔍 Ara (başlık, misafir, not)…" oninput="hatFiltreDegis()">
+    <select id="hat-f-durum" class="hat-in" onchange="hatFiltreDegis()">
+      <option value="aktif">Aktif</option>
+      <option value="tamam">Tamamlanan</option>
+      <option value="hepsi">Tümü</option>
+    </select>
+    <select id="hat-f-kat" class="hat-in" onchange="hatFiltreDegis()"></select>
+    <select id="hat-f-onc" class="hat-in" onchange="hatFiltreDegis()">
+      <option value="">Tüm öncelikler</option>
+      <option value="3">🔴 Acil</option>
+      <option value="2">🟠 Yüksek</option>
+      <option value="1">🔵 Normal</option>
+      <option value="0">⚪ Düşük</option>
+    </select>
+    <label class="hat-chk"><input type="checkbox" id="hat-f-rez" onchange="hatFiltreDegis()"> ⛵ Rezervasyon girişlerini göster</label>
+  </div>
+  <div id="hat-hizli-bar"></div>
+
+  <div id="hat-body"></div>
+</div>
+
 <div class="page" id="page-simay">
   <div class="ph">
     <div class="ph-left"><h2>Simay Tekneleri</h2><p>Kendi filo ciro kayıtları</p></div>
@@ -1967,6 +2126,84 @@ input:checked + .theme-slider:before{transform:translateX(18px);background:#fff}
 </div>
 
 <!-- MODAL: FATURA -->
+<!-- MODAL: HATIRLATMA — GÜN DETAYI -->
+<div class="modal-bg" id="modal-hat-gun">
+  <div class="modal" style="max-width:720px">
+    <div class="modal-hd">
+      <div>
+        <div class="modal-title" id="hat-gun-baslik">Gün Detayı</div>
+        <div class="hat-day-sub" id="hat-gun-alt"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-hat-gun')">✕</button>
+    </div>
+    <div id="hat-gun-body"></div>
+    <div class="form-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-hat-gun')">Kapat</button>
+      <button class="btn btn-teal" onclick="hatGunEkle()">＋ Bu güne hatırlatma ekle</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: HATIRLATMA -->
+<div class="modal-bg" id="modal-hat">
+  <div class="modal" style="max-width:660px">
+    <div class="modal-hd">
+      <div class="modal-title" id="modal-hat-title">Yeni Hatırlatma</div>
+      <button class="modal-close" onclick="closeModal('modal-hat')">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="fg span2"><label>Başlık *</label>
+        <input type="text" id="hat-baslik" placeholder="Örn: Jeffy — 2. ödeme alınacak" onkeydown="if(event.key==='Enter')hatKaydetForm()">
+      </div>
+      <div class="fg"><label>Kategori</label><select id="hat-kat" onchange="hatKatDegis()"></select></div>
+      <div class="fg"><label>Öncelik</label>
+        <select id="hat-onc">
+          <option value="1">🔵 Normal</option>
+          <option value="2">🟠 Yüksek</option>
+          <option value="3">🔴 Acil</option>
+          <option value="0">⚪ Düşük</option>
+        </select>
+      </div>
+      <div class="fg span2"><label>Bağlı Rezervasyon (opsiyonel)</label>
+        <input type="text" id="hat-rez-q" placeholder="🔍 Misafir veya tekne adı yazarak daralt…" oninput="hatRezSelDoldur()" style="margin-bottom:6px">
+        <select id="hat-rez" onchange="hatRezSec()"></select>
+      </div>
+      <div class="fg"><label>Tarih *</label><input type="date" id="hat-tarih" onchange="hatQuickGuncelle()"></div>
+      <div class="fg"><label>Saat (opsiyonel)</label><input type="time" id="hat-saat"></div>
+      <div class="fg span2"><label>Hızlı Tarih</label><div class="hat-quick" id="hat-quick"></div></div>
+      <div class="fg"><label>Tutar (opsiyonel)</label><input type="number" id="hat-tutar" step="0.01" placeholder="0"></div>
+      <div class="fg"><label>Para Birimi</label>
+        <select id="hat-para"><option value="EUR">€ EUR</option><option value="USD">$ USD</option><option value="TRY">₺ TRY</option></select>
+      </div>
+      <div class="fg"><label>Önceden Uyar</label>
+        <select id="hat-onuyari">
+          <option value="0">Sadece o gün</option>
+          <option value="1">1 gün önce</option>
+          <option value="3">3 gün önce</option>
+          <option value="7">7 gün önce</option>
+          <option value="14">14 gün önce</option>
+          <option value="30">30 gün önce</option>
+        </select>
+      </div>
+      <div class="fg"><label>Tekrar</label>
+        <select id="hat-tekrar">
+          <option value="">Tekrarlanmaz</option>
+          <option value="gunluk">Her gün</option>
+          <option value="haftalik">Her hafta</option>
+          <option value="aylik">Her ay</option>
+          <option value="yillik">Her yıl</option>
+        </select>
+      </div>
+      <div class="fg span2"><label>Not</label><textarea id="hat-not" placeholder="Ek bilgi…"></textarea></div>
+    </div>
+    <div class="form-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-hat')">Vazgeç</button>
+      <button class="btn btn-teal" onclick="hatKaydetForm()">💾 Kaydet</button>
+    </div>
+    <input type="hidden" id="hat-id">
+  </div>
+</div>
+
 <div class="modal-bg" id="modal-fatura">
   <div class="modal" style="max-width:700px">
     <div class="modal-hd">
@@ -2535,6 +2772,7 @@ async function renderPage(pg){
   if(pg==='dashboard') await renderDashboard();
   else if(pg==='tum-satislar') await renderTumSatislar();
   else if(pg==='rezervasyon') await renderRezervasyonPage();
+  else if(pg==='hatirlatma') await renderHatirlatma();
   else if(pg==='simay') { simayFilter='all'; buildSimayFilters(); await renderSimayKPIs(); await renderSimayTable(); }
   else if(pg==='acente') { acenteFilter='all'; buildAcenteFilters(); await renderAcenteKPIs(); await renderAcenteTable(); }
   else if(pg==='gider') await renderGider('all');
@@ -2995,6 +3233,579 @@ async function confirmSifreOnay(){
 }
 
 // ═══════════════════════════════════════════════════════════════════
+//  HATIRLATMA TAKVİMİ
+//  Veri, yıl dokümanlarından bağımsız tek dokümanda tutulur:
+//  muhasebe/hatirlatmalar  →  { items: [...] }
+// ═══════════════════════════════════════════════════════════════════
+const HAT_LS = 'simay_hatirlatmalar_v1';
+const HAT_KAT = {
+  'kalan-odeme': {ad:'2. / Kalan Ödeme (tahsilat)', kisa:'2. Ödeme', ikon:'💰', odeme:'tahsilat'},
+  'on-odeme':    {ad:'Ön Ödeme (tahsilat)', kisa:'Ön Ödeme',          ikon:'💶', odeme:'tahsilat'},
+  'tekne-odeme': {ad:'Tekneye Ödeme', kisa:'Tekneye Ödeme',                ikon:'⛵', odeme:'tekne'},
+  'fatura':      {ad:'Fatura Kesimi', kisa:'Fatura Kesimi',                ikon:'🧾'},
+  'giris':       {ad:'Check-in / Karşılama', kisa:'Check-in',         ikon:'🛎'},
+  'cikis':       {ad:'Check-out / Teslim', kisa:'Check-out',           ikon:'⚓'},
+  'kumanya':     {ad:'Kumanya / Tedarik', kisa:'Kumanya',            ikon:'🛒'},
+  'evrak':       {ad:'Evrak / Sözleşme', kisa:'Evrak',             ikon:'📄'},
+  'arama':       {ad:'Müşteri Arama', kisa:'Müşteri Arama',                ikon:'📞'},
+  'genel':       {ad:'Genel', kisa:'Hatırlatma',                        ikon:'📌'},
+};
+const HAT_ONC = {0:'Düşük', 1:'Normal', 2:'Yüksek', 3:'Acil'};
+const HAT_TEKRAR = {gunluk:'Her gün', haftalik:'Her hafta', aylik:'Her ay', yillik:'Her yıl'};
+const HAT_GUN_KISA = ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+const HAT_GUN_UZUN = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+const HAT_PARA = {EUR:'€', USD:'$', TRY:'₺'};
+
+let HAT = {items:[]};
+let _hatLoaded = false;
+let _hatUIKuruldu = false;
+let _hatUyarildi = false;
+let HAT_REZ = [];            // seçilebilir rezervasyonlar (aktif yıl ±1)
+let _hatOtoBaslik = '';      // otomatik önerilen başlık (kullanıcı değiştirdiyse ezmeyiz)
+const hatView = {y:0, m:0, secili:'', mod:'takvim', hizli:''};
+
+// ── Tarih yardımcıları (YEREL saat; toISOString/UTC kayması yok) ──────────
+function hatYMD(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function hatBugun(){ return hatYMD(new Date()); }
+function hatParse(s){ const p=String(s).split('-').map(Number); return new Date(p[0],p[1]-1,p[2]); }
+function hatAddDays(s,n){ const d=hatParse(s); d.setDate(d.getDate()+n); return hatYMD(d); }
+function hatDiff(a,b){ const A=hatParse(a),B=hatParse(b); return Math.round((Date.UTC(B.getFullYear(),B.getMonth(),B.getDate())-Date.UTC(A.getFullYear(),A.getMonth(),A.getDate()))/86400000); }
+function hatAddMonths(s,n,anchor){
+  const p=s.split('-').map(Number); const gun=anchor||p[2];
+  const t=new Date(p[0],p[1]-1+n,1); const son=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();
+  t.setDate(Math.min(gun,son)); return hatYMD(t);
+}
+function hatSonraki(it){
+  const a = it.tekrarGun || parseInt(String(it.tarih).slice(8,10));
+  if(it.tekrar==='gunluk')   return hatAddDays(it.tarih,1);
+  if(it.tekrar==='haftalik') return hatAddDays(it.tarih,7);
+  if(it.tekrar==='aylik')    return hatAddMonths(it.tarih,1,a);
+  if(it.tekrar==='yillik')   return hatAddMonths(it.tarih,12,a);
+  return null;
+}
+function hatEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function hatParaStr(t,p){ if(!t && t!==0) return ''; return (HAT_PARA[p]||'€')+Number(t).toLocaleString('tr-TR',{maximumFractionDigits:2}); }
+function hatTarihUzun(s){ const d=hatParse(s); return d.getDate()+' '+MONTHS_FULL[d.getMonth()+1]+' '+d.getFullYear()+' '+HAT_GUN_UZUN[d.getDay()]; }
+
+// ── Durum ───────────────────────────────────────────────────────────────
+function hatDurum(it,bugun){
+  if(it.durum==='tamam') return 'tamam';
+  const f=hatDiff(bugun,it.tarih);
+  if(f<0) return 'gecikmis';
+  if(f===0) return 'bugun';
+  if(f<=(it.onUyari||0)) return 'yaklasiyor';
+  return 'bekliyor';
+}
+function hatGoreli(it,bugun){
+  const f=hatDiff(bugun,it.tarih);
+  if(f<0) return (-f)+' gün gecikmiş';
+  if(f===0) return 'Bugün';
+  if(f===1) return 'Yarın';
+  return f+' gün sonra';
+}
+
+// ── Kalıcılık ───────────────────────────────────────────────────────────
+function hatDocRef(){ return fbdb.collection('muhasebe').doc('hatirlatmalar'); }
+function hatYerelOku(){ try{ const v=JSON.parse(localStorage.getItem(HAT_LS)||'null'); return v&&Array.isArray(v.items)?v:null; }catch(e){ return null; } }
+function hatYerelYaz(){ try{ localStorage.setItem(HAT_LS, JSON.stringify(HAT)); }catch(e){} }
+async function hatYukle(zorla){
+  if(_hatLoaded && !zorla) return;
+  try{
+    const snap = await hatDocRef().get();
+    if(snap.exists){ HAT = {items: Array.isArray(snap.data().items)?snap.data().items:[]}; hatYerelYaz(); }
+    else { HAT = hatYerelOku() || {items:[]}; }
+  }catch(e){
+    console.error('Hatırlatma yükleme hatası:', e);
+    if(!_hatLoaded) HAT = hatYerelOku() || {items:[]};
+  }
+  _hatLoaded = true;
+}
+async function hatKaydet(){
+  const temiz = JSON.parse(JSON.stringify(HAT));
+  hatYerelYaz();
+  try{ await hatDocRef().set(temiz); }
+  catch(e){ console.error('Hatırlatma kayıt hatası:', e); toast('İnternet yok — hatırlatma yerel kaydedildi','info'); }
+}
+// Oku-değiştir-yaz: başka cihazda yapılan değişikliğin üzerine yazmayı önler
+async function hatMutate(fn){
+  await hatYukle(true);
+  const r = fn(HAT.items);
+  await hatKaydet();
+  return r;
+}
+
+// ── Rezervasyon listesi (aktif yıl ±1) ──────────────────────────────────
+async function hatRezYukle(){
+  const map = new Map();
+  const ekle=(liste,tip)=>(liste||[]).forEach(r=>{ if(r&&r.id&&r.giris&&!map.has(r.id)) map.set(r.id,{id:r.id,tip,misafir:r.misafir||'',tekne:r.tekne||'',giris:r.giris,cikis:r.cikis||'',kalan:r.kalan||0,tkalan:r.tkalan||0,para:r.para||'EUR'}); });
+  try{
+    ekle(DB.simay,'simay'); ekle(DB.acente,'acente');
+    for(const y of [activeYil-1, activeYil+1]){
+      const d = await _getCYDB(y); ekle(d.simay,'simay'); ekle(d.acente,'acente');
+    }
+  }catch(e){ console.error('hatRezYukle:',e); }
+  HAT_REZ = [...map.values()].sort((a,b)=>a.giris.localeCompare(b.giris));
+}
+
+// ── Filtre / sıralama ───────────────────────────────────────────────────
+function hatFiltreli(){
+  const bugun=hatBugun();
+  const q=(document.getElementById('hat-q')?.value||'').trim().toLocaleLowerCase('tr-TR');
+  const fd=document.getElementById('hat-f-durum')?.value||'aktif';
+  const fk=document.getElementById('hat-f-kat')?.value||'';
+  const fo=document.getElementById('hat-f-onc')?.value||'';
+  const liste = HAT.items.filter(it=>{
+    if(fd==='aktif' && it.durum==='tamam') return false;
+    if(fd==='tamam' && it.durum!=='tamam') return false;
+    if(fk && it.kategori!==fk) return false;
+    if(fo!=='' && String(it.oncelik)!==fo) return false;
+    if(q){
+      const h=((it.baslik||'')+' '+(it.rezAd||'')+' '+(it.not||'')+' '+((HAT_KAT[it.kategori]||{}).ad||'')).toLocaleLowerCase('tr-TR');
+      if(!h.includes(q)) return false;
+    }
+    if(hatView.hizli){
+      if(it.durum==='tamam') return false;
+      const f=hatDiff(bugun,it.tarih);
+      if(hatView.hizli==='gecikmis' && f>=0) return false;
+      if(hatView.hizli==='bugun' && f!==0) return false;
+      if(hatView.hizli==='hafta' && !(f>=0&&f<=7)) return false;
+      if(hatView.hizli==='odeme' && !(HAT_KAT[it.kategori]&&HAT_KAT[it.kategori].odeme && f<=30)) return false;
+    }
+    return true;
+  });
+  return liste.sort(hatSirala);
+}
+function hatSirala(a,b){
+  return a.tarih.localeCompare(b.tarih) || (a.saat||'99:99').localeCompare(b.saat||'99:99') || (b.oncelik||0)-(a.oncelik||0);
+}
+
+// ── Arayüz kurulumu ─────────────────────────────────────────────────────
+function hatUIKur(){
+  if(_hatUIKuruldu) return;
+  const fk=document.getElementById('hat-f-kat');
+  fk.innerHTML='<option value="">Tüm kategoriler</option>'+Object.entries(HAT_KAT).map(([k,v])=>`<option value="${k}">${v.ikon} ${v.ad}</option>`).join('');
+  document.getElementById('hat-kat').innerHTML=Object.entries(HAT_KAT).map(([k,v])=>`<option value="${k}">${v.ikon} ${v.ad}</option>`).join('');
+  const t=new Date(); hatView.y=t.getFullYear(); hatView.m=t.getMonth(); hatView.secili=hatBugun();
+  _hatUIKuruldu=true;
+}
+function hatMod(m){ hatView.mod=m; renderHatirlatma(); }
+function hatFiltreDegis(){ renderHatirlatma(); }
+function hatHizliSec(k){ hatView.hizli = (hatView.hizli===k?'':k); if(hatView.hizli) hatView.mod='liste'; renderHatirlatma(); }
+function hatAyGit(delta){ const d=new Date(hatView.y,hatView.m+delta,1); hatView.y=d.getFullYear(); hatView.m=d.getMonth(); renderHatirlatma(); }
+function hatBugunGit(){ const t=new Date(); hatView.y=t.getFullYear(); hatView.m=t.getMonth(); hatView.secili=hatBugun(); renderHatirlatma(); }
+function hatAyInput(v){ if(!/^\d{4}-\d{2}$/.test(v||'')) return; hatView.y=parseInt(v.slice(0,4)); hatView.m=parseInt(v.slice(5,7))-1; renderHatirlatma(); }
+function hatSec(ds){ hatView.secili=ds; const p=ds.split('-').map(Number); if(p[0]!==hatView.y||p[1]-1!==hatView.m){ hatView.y=p[0]; hatView.m=p[1]-1; } renderHatirlatma(); }
+
+// ── Ana çizim ───────────────────────────────────────────────────────────
+async function renderHatirlatma(){
+  await hatYukle();
+  hatUIKur();
+  await hatRezYukle();
+  hatKpiCiz();
+  document.getElementById('hat-m-takvim').classList.toggle('on',hatView.mod==='takvim');
+  document.getElementById('hat-m-liste').classList.toggle('on',hatView.mod==='liste');
+  const hb=document.getElementById('hat-hizli-bar');
+  const hAd={gecikmis:'Gecikmiş',bugun:'Bugün',hafta:'Önümüzdeki 7 gün',odeme:'30 günlük ödemeler'};
+  hb.innerHTML = hatView.hizli ? `<div class="hat-hizli">Filtre: <b>${hAd[hatView.hizli]}</b> <button onclick="hatHizliSec('${hatView.hizli}')" title="Filtreyi kaldır">✕</button></div>` : '';
+  const body=document.getElementById('hat-body');
+  body.innerHTML = hatView.mod==='takvim' ? hatTakvimHTML() : hatListeHTML();
+  hatBadgeCiz();
+  hatGunModalCiz(); // gün ayrıntı penceresi açıksa güncel haliyle yeniden çiz
+}
+
+function hatSayilar(){
+  const bugun=hatBugun(); const s={gecikmis:0,bugun:0,hafta:0,yaklasiyor:0,aktif:0,tahsilat:{},tekne:{}};
+  HAT.items.forEach(it=>{
+    if(it.durum==='tamam') return;
+    s.aktif++;
+    const d=hatDurum(it,bugun), f=hatDiff(bugun,it.tarih);
+    if(d==='gecikmis') s.gecikmis++;
+    if(d==='bugun') s.bugun++;
+    if(d==='yaklasiyor') s.yaklasiyor++;
+    if(f>=0&&f<=7) s.hafta++;
+    const k=HAT_KAT[it.kategori];
+    if(k&&k.odeme&&it.tutar&&f<=30){ const h=k.odeme==='tahsilat'?s.tahsilat:s.tekne; h[it.para||'EUR']=(h[it.para||'EUR']||0)+Number(it.tutar); }
+  });
+  return s;
+}
+function hatToplamStr(h){ const e=Object.entries(h).filter(([,v])=>v>0); return e.length? e.map(([p,v])=>hatParaStr(v,p)).join(' + ') : '—'; }
+function hatKpiCiz(){
+  const s=hatSayilar();
+  const k=(renk,ikon,lbl,val,sub,hizli)=>`<div class="kpi" style="--ka:${renk[0]};--kc:${renk[1]};cursor:pointer" onclick="hatHizliSec('${hizli}')"><span class="kpi-icon">${ikon}</span><div class="kpi-lbl">${lbl}</div><div class="kpi-val">${val}</div><div class="kpi-sub">${sub}</div></div>`;
+  document.getElementById('hat-kpis').innerHTML =
+    k(['linear-gradient(90deg,#b83030,#f87171)','var(--red2)'],'⏰','Gecikmiş',s.gecikmis,'Süresi geçmiş hatırlatma','gecikmis') +
+    k(['linear-gradient(90deg,#be8a20,#e8b84b)','var(--gold2)'],'📌','Bugün',s.bugun,'Bugün yapılacaklar','bugun') +
+    k(['linear-gradient(90deg,#0b7a6e,#18b4a2)','var(--teal2)'],'📅','Önümüzdeki 7 Gün',s.hafta,'Yaklaşan hatırlatma','hafta') +
+    k(['linear-gradient(90deg,#156b3a,#22c55e)','var(--green2)'],'💰','30 Gün Tahsilat',hatToplamStr(s.tahsilat),'Tekneye ödenecek: '+hatToplamStr(s.tekne),'odeme');
+  document.getElementById('hat-sub').textContent = s.aktif+' aktif hatırlatma';
+}
+
+// ── Takvim görünümü ─────────────────────────────────────────────────────
+function hatTakvimHTML(){
+  const bugun=hatBugun(); const y=hatView.y, m=hatView.m;
+  const filtreli=hatFiltreli(); const gunMap={};
+  filtreli.forEach(it=>{ (gunMap[it.tarih]=gunMap[it.tarih]||[]).push(it); });
+  const rezGoster=document.getElementById('hat-f-rez')?.checked;
+  const rezMap={}; if(rezGoster) HAT_REZ.forEach(r=>{ rezMap[r.giris]=(rezMap[r.giris]||0)+1; });
+  const ilk=new Date(y,m,1); const offset=(ilk.getDay()+6)%7; // Pazartesi başlangıç
+  const baslangic=new Date(y,m,1-offset);
+  let h=`<div class="hat-cal"><div class="hat-cal-hd">
+    <div class="hat-cal-title">${MONTHS_FULL[m+1]} ${y}</div>
+    <div class="hat-cal-nav">
+      <button onclick="hatAyGit(-1)" title="Önceki ay">◀</button>
+      <button onclick="hatBugunGit()">Bugün</button>
+      <button onclick="hatAyGit(1)" title="Sonraki ay">▶</button>
+      <input type="month" class="hat-in" value="${y}-${String(m+1).padStart(2,'0')}" onchange="hatAyInput(this.value)">
+    </div></div><div class="hat-grid">`;
+  HAT_GUN_KISA.forEach(g=>h+=`<div class="hat-dow">${g}</div>`);
+  const gunSayisi=new Date(y,m+1,0).getDate(); const hucre=Math.ceil((offset+gunSayisi)/7)*7;
+  for(let i=0;i<hucre;i++){
+    const d=new Date(baslangic.getFullYear(),baslangic.getMonth(),baslangic.getDate()+i);
+    const ds=hatYMD(d); const items=gunMap[ds]||[];
+    const cls=[d.getMonth()!==m?'oth':'', (d.getDay()===0||d.getDay()===6)?'wk':'', ds===bugun?'today':'', ds===hatView.secili?'sel':''].join(' ');
+    const gos=items.slice(0,3);
+    h+=`<div class="hat-cell ${cls}" onclick="hatGunTikla('${ds}')">
+      <div class="hat-cell-top"><span class="hat-dn">${d.getDate()}</span>${rezMap[ds]?`<span class="hat-rezn" title="${rezMap[ds]} rezervasyon girişi">⛵${rezMap[ds]}</span>`:''}</div>
+      ${gos.map(it=>{const du=hatDurum(it,bugun);return `<div class="hat-chip hp${it.oncelik||0} ${du==='gecikmis'?'gecikmis':''} ${du==='tamam'?'tamam':''}" title="${hatEsc(it.baslik)} — ayrıntı için tıklayın">${(HAT_KAT[it.kategori]||HAT_KAT.genel).ikon} ${it.saat?hatEsc(it.saat)+' ':''}${hatEsc(it.baslik)}</div>`;}).join('')}
+      ${items.length>3?`<div class="hat-more">+${items.length-3} daha</div>`:''}
+      <button class="hat-plus" title="Bu güne hatırlatma ekle" onclick="event.stopPropagation();hatYeni('${ds}')">＋</button>
+    </div>`;
+  }
+  h+='</div></div>';
+  // Seçili gün paneli
+  const sel=hatView.secili||bugun;
+  const gunItems=(gunMap[sel]||[]);
+  const rezGun=HAT_REZ.filter(r=>r.giris===sel);
+  h+=`<div class="hat-day"><div class="hat-day-hd"><div><div class="hat-day-title">${hatTarihUzun(sel)}</div><div class="hat-day-sub">${gunItems.length} hatırlatma${rezGun.length?' · '+rezGun.length+' rezervasyon girişi':''}</div></div>
+    <button class="btn btn-teal btn-xs" onclick="hatYeni('${sel}')">＋ Bu güne ekle</button></div>`;
+  h+= gunItems.length ? gunItems.map(it=>hatKartHTML(it,bugun)).join('') : '<div class="hat-empty">Bu gün için hatırlatma yok.</div>';
+  if(rezGun.length) h+=`<div class="hat-meta" style="margin-top:6px">⛵ Bu gün giriş yapan: ${rezGun.map(r=>hatEsc(r.misafir)+' ('+hatEsc(r.tekne)+')').join(', ')}</div>`;
+  h+='</div>';
+  return h;
+}
+
+// ── Liste (ajanda) görünümü ─────────────────────────────────────────────
+function hatListeHTML(){
+  const bugun=hatBugun(); const liste=hatFiltreli();
+  if(!liste.length) return '<div class="hat-day"><div class="hat-empty">Gösterilecek hatırlatma yok.<br><br><button class="btn btn-teal" onclick="hatYeni()">＋ Yeni Hatırlatma</button></div></div>';
+  const gruplar=[['gecikmis','⏰ Gecikmiş'],['bugun','📌 Bugün'],['yarin','Yarın'],['hafta','Bu Hafta (2–7 gün)'],['ay','Önümüzdeki 30 Gün'],['sonra','Daha Sonra'],['tamam','✅ Tamamlanan']];
+  const g={}; gruplar.forEach(([k])=>g[k]=[]);
+  liste.forEach(it=>{
+    if(it.durum==='tamam'){ g.tamam.push(it); return; }
+    const f=hatDiff(bugun,it.tarih);
+    (f<0?g.gecikmis:f===0?g.bugun:f===1?g.yarin:f<=7?g.hafta:f<=30?g.ay:g.sonra).push(it);
+  });
+  g.tamam.sort((a,b)=>b.tarih.localeCompare(a.tarih));
+  return gruplar.filter(([k])=>g[k].length).map(([k,ad])=>`<div class="hat-grp g-${k}"><div class="hat-grp-hd">${ad}<span class="n">${g[k].length}</span></div>${g[k].map(it=>hatKartHTML(it,bugun,true)).join('')}</div>`).join('');
+}
+
+// ── Kart ────────────────────────────────────────────────────────────────
+function hatKartHTML(it,bugun,tarihGoster){
+  const du=hatDurum(it,bugun); const kat=HAT_KAT[it.kategori]||HAT_KAT.genel;
+  const tamam=it.durum==='tamam';
+  const gor = tamam ? `Tamamlandı${it.tamamTarih?' · '+fmtDate(it.tamamTarih):''}` : hatGoreli(it,bugun);
+  return `<div class="hat-item hp${it.oncelik||0} ${du==='gecikmis'?'gecikmis':''} ${du==='bugun'?'bugun':''} ${tamam?'tamam':''}">
+    <button class="hat-ok" title="${tamam?'Geri al':'Tamamlandı olarak işaretle'}" onclick="${tamam?`hatGeriAl('${it.id}')`:`hatTamamla('${it.id}')`}">✓</button>
+    <div class="hat-main">
+      <div class="hat-t" style="cursor:pointer" title="Ayrıntıları göster" onclick="hatGunTikla('${it.tarih}')">${kat.ikon} ${hatEsc(it.baslik)}</div>
+      <div class="hat-meta">
+        ${tarihGoster||true?`<span>📅 ${fmtDate(it.tarih)}${it.saat?' · 🕘 '+hatEsc(it.saat):''}</span>`:''}
+        <span class="gor ${du}">${gor}</span>
+        ${it.tutar?`<span class="tut">${hatParaStr(it.tutar,it.para)}</span>`:''}
+        ${it.rezAd?`<span>🔗 ${hatEsc(it.rezAd)}</span>`:''}
+        ${it.tekrar?`<span>🔁 ${HAT_TEKRAR[it.tekrar]}</span>`:''}
+        ${it.onUyari>0&&!tamam?`<span>🔔 ${it.onUyari} gün önce uyar</span>`:''}
+        <span>${HAT_ONC[it.oncelik||0]}</span>
+        ${it.ertelemeSayisi?`<span>⏰ ${it.ertelemeSayisi}× ertelendi</span>`:''}
+      </div>
+      ${it.not?`<div class="hat-not">${hatEsc(it.not)}</div>`:''}
+    </div>
+    <div class="hat-act">
+      ${tamam?'':`<select title="Ertele" onchange="hatErtele('${it.id}',this.value);this.value=''"><option value="">⏰ Ertele</option><option value="1">+1 gün</option><option value="3">+3 gün</option><option value="7">+1 hafta</option><option value="14">+2 hafta</option><option value="30">+1 ay</option></select>`}
+      <button class="btn btn-ghost btn-xs" onclick="hatDuzenle('${it.id}')">Düzenle</button>
+      <button class="btn btn-danger btn-xs" onclick="hatSil('${it.id}')">Sil</button>
+    </div>
+  </div>`;
+}
+
+// ── İşlemler ────────────────────────────────────────────────────────────
+async function hatTamamla(id){
+  const bugun=hatBugun(); let mesaj='Hatırlatma tamamlandı';
+  await hatMutate(items=>{
+    const it=items.find(x=>x.id===id); if(!it) return;
+    it.tamamSayisi=(it.tamamSayisi||0)+1; it.sonTamam=bugun; it.guncelleme=Date.now();
+    if(it.tekrar){
+      const baz = it.tarih>bugun ? it.tarih : bugun;
+      let n=hatSonraki(it), g=0;
+      while(n && n<=baz && g++<4000){ n=hatSonraki({...it,tarih:n}); }
+      if(n){ it.tarih=n; it.durum='aktif'; mesaj='Tamamlandı — sonraki: '+fmtDate(n); }
+    } else { it.durum='tamam'; it.tamamTarih=bugun; }
+  });
+  toast(mesaj); await renderHatirlatma();
+}
+async function hatGeriAl(id){
+  await hatMutate(items=>{ const it=items.find(x=>x.id===id); if(it){ it.durum='aktif'; delete it.tamamTarih; it.guncelleme=Date.now(); } });
+  toast('Hatırlatma yeniden aktif','info'); await renderHatirlatma();
+}
+async function hatErtele(id,gun){
+  const n=parseInt(gun); if(!n) return;
+  let yeni='';
+  await hatMutate(items=>{
+    const it=items.find(x=>x.id===id); if(!it) return;
+    const baz = it.tarih<hatBugun() ? hatBugun() : it.tarih; // gecikmişse bugünden itibaren ertele
+    it.tarih = n===30 ? hatAddMonths(baz,1) : hatAddDays(baz,n);
+    it.tekrarGun = parseInt(it.tarih.slice(8,10));
+    it.ertelemeSayisi=(it.ertelemeSayisi||0)+1; it.guncelleme=Date.now(); yeni=it.tarih;
+  });
+  toast('Ertelendi → '+fmtDate(yeni),'info'); await renderHatirlatma();
+}
+async function hatSil(id){
+  const it=HAT.items.find(x=>x.id===id); if(!it) return;
+  await sifreOnay(`"${it.baslik}" hatırlatması silinecek. Bu işlem geri alınamaz.`,'🗑 Hatırlatmayı Sil',async()=>{
+    await hatMutate(items=>{ const i=items.findIndex(x=>x.id===id); if(i>-1) items.splice(i,1); });
+    toast('Hatırlatma silindi','info'); await renderHatirlatma();
+  });
+}
+
+// ── Form ────────────────────────────────────────────────────────────────
+function hatRezSelDoldur(secili){
+  const q=(document.getElementById('hat-rez-q').value||'').trim().toLocaleLowerCase('tr-TR');
+  const sel=document.getElementById('hat-rez'); const onceki=secili!==undefined?secili:sel.value;
+  const liste=HAT_REZ.filter(r=>!q||(r.misafir+' '+r.tekne).toLocaleLowerCase('tr-TR').includes(q) || r.id===onceki);
+  sel.innerHTML='<option value="">— Rezervasyona bağlı değil —</option>'+liste.map(r=>`<option value="${hatEsc(r.id)}">${fmtDate(r.giris)} · ${hatEsc(r.misafir)} · ${hatEsc(r.tekne)} (${r.tip==='simay'?'Simay':'Acente'})</option>`).join('');
+  sel.value=onceki||'';
+}
+function hatRezBul(){ const id=document.getElementById('hat-rez').value; return HAT_REZ.find(r=>r.id===id)||null; }
+function hatKatDegis(){
+  const r=hatRezBul(); const kat=document.getElementById('hat-kat').value;
+  hatOtoDoldur(r,kat);
+}
+function hatRezSec(){ hatOtoDoldur(hatRezBul(), document.getElementById('hat-kat').value); hatQuickGuncelle(); }
+function hatOtoDoldur(r,kat){
+  const bas=document.getElementById('hat-baslik'); const k=HAT_KAT[kat]||HAT_KAT.genel;
+  const oneri = r ? `${k.kisa} — ${r.misafir}` : '';
+  if(r && (!bas.value.trim() || bas.value===_hatOtoBaslik)){ bas.value=oneri; _hatOtoBaslik=oneri; }
+  const tut=document.getElementById('hat-tutar');
+  if(r && k.odeme && !tut.value){
+    const v = k.odeme==='tekne' ? r.tkalan : r.kalan;
+    if(v>0){ tut.value=v; document.getElementById('hat-para').value=r.para||'EUR'; }
+  }
+}
+function hatQuickGuncelle(){
+  const r=hatRezBul(); const b=[];
+  b.push(['Bugün',hatBugun()],['Yarın',hatAddDays(hatBugun(),1)],['+1 hafta',hatAddDays(hatBugun(),7)],['+1 ay',hatAddMonths(hatBugun(),1)]);
+  if(r){
+    [30,15,7].forEach(n=>b.push([`Girişten ${n} gün önce`,hatAddDays(r.giris,-n)]));
+    b.push(['Giriş günü',r.giris]);
+    if(r.cikis) b.push(['Çıkış günü',r.cikis]);
+  }
+  document.getElementById('hat-quick').innerHTML=b.map(([ad,t])=>`<button type="button" title="${fmtDate(t)}" onclick="document.getElementById('hat-tarih').value='${t}'">${ad}</button>`).join('');
+}
+function hatFormTemizle(){
+  ['hat-id','hat-baslik','hat-tarih','hat-saat','hat-tutar','hat-not','hat-rez-q'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('hat-kat').value='kalan-odeme';
+  document.getElementById('hat-onc').value='1';
+  document.getElementById('hat-para').value='EUR';
+  document.getElementById('hat-onuyari').value='3';
+  document.getElementById('hat-tekrar').value='';
+  _hatOtoBaslik='';
+}
+async function hatYeni(tarih){
+  await hatYukle(); hatUIKur(); await hatRezYukle();
+  hatFormTemizle(); hatRezSelDoldur('');
+  document.getElementById('hat-tarih').value = tarih || hatView.secili || hatBugun();
+  hatQuickGuncelle();
+  openModal('modal-hat','Yeni Hatırlatma');
+  setTimeout(()=>document.getElementById('hat-baslik').focus(),120);
+}
+async function hatDuzenle(id){
+  await hatYukle(); hatUIKur(); await hatRezYukle();
+  const it=HAT.items.find(x=>x.id===id); if(!it) return;
+  hatFormTemizle();
+  document.getElementById('hat-id').value=it.id;
+  document.getElementById('hat-baslik').value=it.baslik||'';
+  document.getElementById('hat-kat').value=it.kategori||'genel';
+  document.getElementById('hat-onc').value=String(it.oncelik==null?1:it.oncelik);
+  document.getElementById('hat-tarih').value=it.tarih||'';
+  document.getElementById('hat-saat').value=it.saat||'';
+  document.getElementById('hat-tutar').value=it.tutar||'';
+  document.getElementById('hat-para').value=it.para||'EUR';
+  document.getElementById('hat-onuyari').value=String(it.onUyari||0);
+  document.getElementById('hat-tekrar').value=it.tekrar||'';
+  document.getElementById('hat-not').value=it.not||'';
+  // Bağlı rezervasyon listede yoksa (başka yıl) geçici seçenek olarak ekle
+  if(it.rezId && !HAT_REZ.some(r=>r.id===it.rezId)) HAT_REZ.push({id:it.rezId,tip:it.rezTip||'simay',misafir:it.rezAd||'(silinmiş/bulunamadı)',tekne:'',giris:it.tarih,cikis:'',kalan:0,tkalan:0,para:it.para||'EUR'});
+  hatRezSelDoldur(it.rezId||'');
+  hatQuickGuncelle();
+  openModal('modal-hat','Hatırlatmayı Düzenle');
+}
+async function hatKaydetForm(){
+  const id=document.getElementById('hat-id').value;
+  const baslik=document.getElementById('hat-baslik').value.trim();
+  const tarih=document.getElementById('hat-tarih').value;
+  if(!baslik){ toast('Başlık zorunlu','err'); return; }
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(tarih)){ toast('Geçerli bir tarih seçin','err'); return; }
+  const r=hatRezBul();
+  const tutarRaw=parseFloat(document.getElementById('hat-tutar').value);
+  const veri={
+    baslik, kategori:document.getElementById('hat-kat').value, tarih,
+    saat:document.getElementById('hat-saat').value||'',
+    oncelik:parseInt(document.getElementById('hat-onc').value),
+    rezId:r?r.id:'', rezTip:r?r.tip:'', rezAd:r?`${r.misafir}${r.tekne?' · '+r.tekne:''}`:'',
+    tutar:isNaN(tutarRaw)||tutarRaw<=0?0:tutarRaw, para:document.getElementById('hat-para').value,
+    onUyari:parseInt(document.getElementById('hat-onuyari').value)||0,
+    tekrar:document.getElementById('hat-tekrar').value,
+    tekrarGun:parseInt(tarih.slice(8,10)),
+    not:document.getElementById('hat-not').value.trim(),
+  };
+  await hatMutate(items=>{
+    const i=id?items.findIndex(x=>x.id===id):-1;
+    if(i>-1) items[i]={...items[i],...veri,guncelleme:Date.now()};
+    else items.push({...veri,id:uid(),durum:'aktif',olusturma:Date.now(),ertelemeSayisi:0,tamamSayisi:0});
+  });
+  closeModal('modal-hat');
+  toast(id?'Hatırlatma güncellendi':'Hatırlatma eklendi');
+  const p=tarih.split('-').map(Number); hatView.y=p[0]; hatView.m=p[1]-1; hatView.secili=tarih;
+  if(document.getElementById('page-hatirlatma').classList.contains('active')) await renderHatirlatma();
+  else { hatBadgeCiz(); await hatDashboardUyari(); }
+}
+
+// ── Gün ayrıntı penceresi ───────────────────────────────────────────────
+let hatGunDs = '';
+function hatGunAcikMi(){ const m=document.getElementById('modal-hat-gun'); return !!m && m.classList.contains('open'); }
+async function hatGunTikla(ds){
+  const var_ = hatFiltreli().some(it=>it.tarih===ds);
+  hatView.secili = ds;
+  const p=ds.split('-').map(Number); hatView.y=p[0]; hatView.m=p[1]-1;
+  if(!var_){ await renderHatirlatma(); return; }   // boş gün: yalnızca seç
+  hatGunDs = ds;
+  await renderHatirlatma();
+  openModal('modal-hat-gun');
+  hatGunModalCiz();
+}
+function hatGunEkle(){ closeModal('modal-hat-gun'); hatYeni(hatGunDs||hatView.secili); }
+function hatGunModalCiz(){
+  if(!hatGunAcikMi()) return;
+  const ds=hatGunDs; const bugun=hatBugun();
+  const liste=hatFiltreli().filter(it=>it.tarih===ds);
+  if(!liste.length){ closeModal('modal-hat-gun'); return; }
+  document.getElementById('hat-gun-baslik').textContent = hatTarihUzun(ds);
+  const rezGun=HAT_REZ.filter(r=>r.giris===ds);
+  document.getElementById('hat-gun-alt').textContent = liste.length+' hatırlatma'+(rezGun.length?' · '+rezGun.length+' rezervasyon girişi':'');
+  document.getElementById('hat-gun-body').innerHTML =
+    liste.map(it=>hatDetayHTML(it,bugun)).join('') +
+    (rezGun.length?`<div class="hat-det-rez">⛵ <b>Bu gün giriş yapan rezervasyonlar:</b><br>${rezGun.map(r=>`${hatEsc(r.misafir)} · ${hatEsc(r.tekne)} (${fmtDate(r.giris)}${r.cikis?' → '+fmtDate(r.cikis):''})`).join('<br>')}</div>`:'');
+}
+function hatDetayHTML(it,bugun){
+  const du=hatDurum(it,bugun); const kat=HAT_KAT[it.kategori]||HAT_KAT.genel; const tamam=it.durum==='tamam';
+  const durumAd={gecikmis:'Gecikmiş',bugun:'Bugün',yaklasiyor:'Yaklaşıyor',bekliyor:'Bekliyor',tamam:'Tamamlandı'}[du];
+  const rez=it.rezId?HAT_REZ.find(r=>r.id===it.rezId):null;
+  const sonraki=(!tamam&&it.tekrar)?hatSonraki(it):null;
+  const uyariTarih=(!tamam&&it.onUyari>0)?hatAddDays(it.tarih,-it.onUyari):null;
+  const sat=(l,v,c)=>v?`<div><div class="l">${l}</div><div class="v ${c||''}">${v}</div></div>`:'';
+  return `<div class="hat-det hp${it.oncelik||0} ${du==='gecikmis'?'gecikmis':''} ${tamam?'tamam':''}">
+    <div class="hat-det-hd">
+      <div class="hat-det-t">${kat.ikon} ${hatEsc(it.baslik)}</div>
+      <span class="hat-rozet ${du}">${durumAd}${!tamam?' · '+hatGoreli(it,bugun):''}</span>
+    </div>
+    <div class="hat-det-grid">
+      ${sat('Kategori',kat.ikon+' '+hatEsc(kat.ad))}
+      ${sat('Tarih',fmtDate(it.tarih)+' · '+HAT_GUN_UZUN[hatParse(it.tarih).getDay()])}
+      ${sat('Saat',it.saat?hatEsc(it.saat):'')}
+      ${sat('Öncelik',HAT_ONC[it.oncelik||0])}
+      ${sat('Tutar',it.tutar?hatParaStr(it.tutar,it.para):'','tut')}
+      ${sat('Tekrar',it.tekrar?HAT_TEKRAR[it.tekrar]+(sonraki?' · sonraki: '+fmtDate(sonraki):''):'')}
+      ${sat('Önceden uyarı',uyariTarih?it.onUyari+' gün önce ('+fmtDate(uyariTarih)+' itibaren)':'')}
+      ${sat('Ertelenme',it.ertelemeSayisi?it.ertelemeSayisi+' kez ertelendi':'')}
+      ${sat('Tamamlanma',it.tamamSayisi?it.tamamSayisi+' kez tamamlandı'+(it.sonTamam?' · son: '+fmtDate(it.sonTamam):''):'')}
+      ${sat('Oluşturulma',it.olusturma?fmtDate(hatYMD(new Date(it.olusturma))):'')}
+    </div>
+    ${it.rezId?`<div class="hat-det-rez">🔗 <b>Bağlı rezervasyon:</b> ${hatEsc(it.rezAd||'')}${rez?`<br>Giriş: ${fmtDate(rez.giris)}${rez.cikis?' · Çıkış: '+fmtDate(rez.cikis):''} · ${rez.tip==='simay'?'Simay':'Acente'}${rez.kalan>0?' · Müşteri kalan: '+hatParaStr(rez.kalan,rez.para):''}${rez.tkalan>0?' · Tekne kalan: '+hatParaStr(rez.tkalan,rez.para):''}`:'<br><span style="color:var(--ink3)">Rezervasyon bu yıl aralığında bulunamadı (silinmiş veya başka yılda olabilir).</span>'}</div>`:''}
+    ${it.not?`<div class="hat-det-not">${hatEsc(it.not)}</div>`:''}
+    <div class="hat-det-act">
+      ${tamam?`<button class="btn btn-ghost btn-xs" onclick="hatGeriAl('${it.id}')">↩ Geri Al</button>`
+              :`<button class="btn btn-teal btn-xs" onclick="hatTamamla('${it.id}')">✓ Tamamlandı</button>
+                <select title="Ertele" onchange="hatErtele('${it.id}',this.value)"><option value="">⏰ Ertele…</option><option value="1">+1 gün</option><option value="3">+3 gün</option><option value="7">+1 hafta</option><option value="14">+2 hafta</option><option value="30">+1 ay</option></select>`}
+      <button class="btn btn-ghost btn-xs" onclick="hatDuzenle('${it.id}')">✏️ Düzenle</button>
+      <button class="btn btn-danger btn-xs" onclick="hatSil('${it.id}')">🗑 Sil</button>
+    </div>
+  </div>`;
+}
+
+// ── Rozet, giriş uyarısı, dashboard ─────────────────────────────────────
+function hatBadgeCiz(){
+  const s=hatSayilar(); const n=s.gecikmis+s.bugun+s.yaklasiyor;
+  const b=document.getElementById('badge-hat'); if(!b) return;
+  b.textContent=n; b.style.display=n>0?'':'none';
+  b.style.background = s.gecikmis>0?'rgba(184,48,48,.25)':'rgba(190,138,32,.25)';
+  b.style.color = s.gecikmis>0?'var(--red2)':'var(--gold2)';
+}
+async function hatBadgeGuncelle(){
+  try{
+    await hatYukle(); hatBadgeCiz();
+    if(!_hatUyarildi){
+      _hatUyarildi=true; const s=hatSayilar();
+      if(s.gecikmis+s.bugun>0) toast(`🔔 ${s.gecikmis?s.gecikmis+' gecikmiş':''}${s.gecikmis&&s.bugun?', ':''}${s.bugun?s.bugun+' bugünkü':''} hatırlatmanız var`,'info');
+    }
+  }catch(e){ console.error('hatBadgeGuncelle:',e); }
+}
+async function hatDashboardUyari(){
+  const el=document.getElementById('dash-hat-uyari'); if(!el) return;
+  try{
+    await hatYukle(); const bugun=hatBugun();
+    const aktif=HAT.items.filter(it=>it.durum!=='tamam' && ['gecikmis','bugun','yaklasiyor'].includes(hatDurum(it,bugun))).sort(hatSirala);
+    if(!aktif.length){ el.innerHTML=''; return; }
+    const gecikmis=aktif.some(it=>hatDurum(it,bugun)==='gecikmis');
+    el.innerHTML=`<div class="hat-dash ${gecikmis?'kirmizi':''}">
+      <div class="hat-dash-hd"><div class="hat-dash-t">🔔 Hatırlatmalar (${aktif.length})</div>
+      <button class="btn btn-ghost btn-xs" onclick="document.querySelector('.sb-item[data-page=hatirlatma]').click()">Hatırlatma Takvimi →</button></div>
+      ${aktif.slice(0,5).map(it=>{const du=hatDurum(it,bugun);return `<div class="hat-dash-row"><span>${(HAT_KAT[it.kategori]||HAT_KAT.genel).ikon}</span><b>${hatEsc(it.baslik)}</b><span style="margin-left:auto;font-weight:700;color:${du==='gecikmis'?'var(--red2)':du==='bugun'?'var(--gold2)':'var(--teal2)'}">${hatGoreli(it,bugun)}${it.tutar?' · '+hatParaStr(it.tutar,it.para):''}</span></div>`;}).join('')}
+      ${aktif.length>5?`<div class="hat-dash-row" style="color:var(--ink3)">+${aktif.length-5} hatırlatma daha…</div>`:''}
+    </div>`;
+  }catch(e){ console.error('hatDashboardUyari:',e); }
+}
+
+// ── .ics dışa aktarma (Google / Apple / Outlook Takvim) ──────────────────
+function hatIcsEsc(s){ return String(s==null?'':s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n'); }
+function hatIcsFold(line){
+  const out=[]; let l=line;
+  while(l.length>45){
+    let k=45; const c=l.charCodeAt(k-1); if(c>=0xD800&&c<=0xDBFF) k--; // emoji ortasından bölme
+    out.push(l.slice(0,k)); l=' '+l.slice(k);
+  }
+  out.push(l); return out;
+}
+function hatExportICS(){
+  const aktif=HAT.items.filter(it=>it.durum!=='tamam');
+  if(!aktif.length){ toast('Aktarılacak aktif hatırlatma yok','err'); return; }
+  const pad=n=>String(n).padStart(2,'0'); const n=new Date();
+  const stamp=n.getUTCFullYear()+pad(n.getUTCMonth()+1)+pad(n.getUTCDate())+'T'+pad(n.getUTCHours())+pad(n.getUTCMinutes())+pad(n.getUTCSeconds())+'Z';
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Simay Muhasebe//Hatirlatma Takvimi//TR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Simay Hatırlatmalar'];
+  aktif.forEach(it=>{
+    const kat=HAT_KAT[it.kategori]||HAT_KAT.genel; const d=it.tarih.replace(/-/g,'');
+    L.push('BEGIN:VEVENT','UID:'+it.id+'@simay-muhasebe','DTSTAMP:'+stamp);
+    if(it.saat){
+      const [hh,mm]=it.saat.split(':').map(Number); const bit=new Date(2000,0,1,hh,mm+30);
+      L.push('DTSTART:'+d+'T'+pad(hh)+pad(mm)+'00','DTEND:'+d+'T'+pad(bit.getHours())+pad(bit.getMinutes())+'00');
+    } else { L.push('DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+hatAddDays(it.tarih,1).replace(/-/g,'')); }
+    L.push(...hatIcsFold('SUMMARY:'+hatIcsEsc(kat.ikon+' '+it.baslik)));
+    const desc=[kat.ad, it.rezAd?'Rezervasyon: '+it.rezAd:'', it.tutar?'Tutar: '+hatParaStr(it.tutar,it.para):'', it.not||''].filter(Boolean).join('\n');
+    L.push(...hatIcsFold('DESCRIPTION:'+hatIcsEsc(desc)));
+    const fr={gunluk:'DAILY',haftalik:'WEEKLY',aylik:'MONTHLY',yillik:'YEARLY'}[it.tekrar]; if(fr) L.push('RRULE:FREQ='+fr);
+    L.push('PRIORITY:'+({3:1,2:3,1:5,0:9}[it.oncelik==null?1:it.oncelik]));
+    const on=it.onUyari||0;
+    if(it.saat) L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Hatırlatma','TRIGGER:-P'+(on>0?on+'D':'T0M'),'END:VALARM');
+    else L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Hatırlatma','TRIGGER:'+(on>0?'-PT'+(on*24-9)+'H':'PT9H'),'END:VALARM');
+    L.push('END:VEVENT');
+  });
+  L.push('END:VCALENDAR');
+  const blob=new Blob([L.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='Simay_Hatirlatmalar.ics';
+  document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+  toast(aktif.length+' hatırlatma takvime aktarıldı');
+}
+
+// ═══════════════════════════════════════════════════════════════════
 //  SİL İŞLEMLERİ
 // ═══════════════════════════════════════════════════════════════════
 async function deleteRecord(type, id){
@@ -3033,6 +3844,7 @@ async function refreshCurrentPage(){
 async function updateSidebar(){
   DB = await dbLoad(); // cross-year merge dahil
   await ensureFaturalar(); // eksik faturaları tamamla
+  await hatBadgeGuncelle(); // hatırlatma rozeti + giriş uyarısı
   const yilStr = String(activeYil);
   // dbLoad() zaten cross-year kayıtları merge etti — sadece filtrele
   const simayUniq = (DB.simay||[]).filter(r=>r.giris&&r.giris.startsWith(yilStr));
@@ -3179,6 +3991,7 @@ function renderFaturaUyarilariSayfa(){
 
 async function renderDashboard(){
   DB = await dbLoad();
+  hatDashboardUyari();
   const simayT = DB.simay.filter(r=>r.giris&&r.giris.startsWith(String(activeYil))).reduce((a,r)=>a+(r.kdvliBedel||(r.bedel+(r.kdvTutar||0))),0);
   const acenteT = DB.acente.filter(r=>r.giris&&r.giris.startsWith(String(activeYil))).reduce((a,r)=>a+r.kar,0);
   const giderT = DB.giderler.reduce((a,r)=>a+r.tutar,0);
