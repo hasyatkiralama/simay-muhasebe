@@ -1156,7 +1156,7 @@ input:checked + .theme-slider:before{transform:translateX(18px);background:#fff}
         <div class="sb-name">Simay</div>
       </div>
     </div>
-    <div class="sb-tagline">Yatçılık · Muhasebe · v39</div>
+    <div class="sb-tagline">Yatçılık · Muhasebe · v40</div>
   </div>
 
   <nav class="sb-nav">
@@ -5955,6 +5955,12 @@ auth.onAuthStateChanged(async (user) => {
 // ═══════════════════════════════════════════════════════════════════
 //  DETAY MODAL
 // ═══════════════════════════════════════════════════════════════════
+// v40: kaydın ilk girildiği an. Kayıt oluşurken kendiliğinden yazılır, düzenlemede değişmez; raporlar ayı buradan alır.
+function kayitTarihiSatir(r){
+  const d = r.ts ? new Date(r.ts) : null;
+  const t = d && !isNaN(d) ? d.toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}) : '—';
+  return `<div class="detail-item"><div class="detail-lbl">Kayıt Oluşturma Tarihi</div><div class="detail-val" title="Otomatik yazılır, değiştirilemez">🔒 ${t}</div></div>`;
+}
 function showSimayDetail(id){
   const r = DB.simay.find(x=>x.id===id); if(!r) return;
   const gun = daysBetween(r.giris,r.cikis);
@@ -5971,6 +5977,7 @@ function showSimayDetail(id){
       <div class="detail-item"><div class="detail-lbl">Çıkış Tarihi</div><div class="detail-val">${fmtDate(r.cikis)}</div></div>
       <div class="detail-item"><div class="detail-lbl">Süre</div><div class="detail-val">${gun>0?gun+' gece':'—'}</div></div>
       <div class="detail-item"><div class="detail-lbl">Satış Sorumlusu</div><div class="detail-val">${esc(r.sorumlu||'—')}</div></div>
+      ${kayitTarihiSatir(r)}
       ${r.acente?`<div class="detail-item"><div class="detail-lbl">Acenta</div><div class="detail-val"><span class="badge" style="background:rgba(108,92,231,.18);color:#c39bd3;border:1px solid rgba(108,92,231,.3)">${esc(r.acente)}</span></div></div>`:''}
     </div>
     <div class="detail-section">Ödeme Bilgileri</div>
@@ -6008,6 +6015,7 @@ function showAcenteDetail(id){
       <div class="detail-item"><div class="detail-lbl">Çıkış Tarihi</div><div class="detail-val">${fmtDate(r.cikis)}</div></div>
       <div class="detail-item"><div class="detail-lbl">Süre</div><div class="detail-val">${gun>0?gun+' gece':'—'}</div></div>
       <div class="detail-item"><div class="detail-lbl">Satış Sorumlusu</div><div class="detail-val">${esc(r.sorumlu||'—')}</div></div>
+      ${kayitTarihiSatir(r)}
     </div>
     <div class="detail-section">Ödeme Bilgileri</div>
     <div class="detail-grid">
