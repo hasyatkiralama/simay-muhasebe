@@ -16,14 +16,13 @@ self.addEventListener('fetch', e => {
   // Sayfa: önce internet (her zaman en güncel sürüm), yoksa saklanan kopya
   if (r.mode === 'navigate' && u.origin === location.origin) {
     e.respondWith((async () => {
-      const c = await caches.open(DEPO);
-      try {
-        const y = await fetch(r);
-        if (y.ok) await c.put('./', y.clone());
-        return y;
-      } catch (h) {
-        return (await c.match('./')) || Response.error();
-      }
+      const c = await caches.open(DEPO), kopya = await c.match('./');
+      const ag = fetch(r).then(async y => { if (y.ok) await c.put('./', y.clone()); return y; });
+      e.waitUntil(ag.catch(() => {}));
+      if (!kopya) return ag;
+      // Yavaş bağlantı: 2,5 saniyede gelmezse saklanan kopyayı aç, yenisi bir sonraki açılışa hazır olsun
+      const sure = new Promise(t => setTimeout(() => t(kopya), 2500));
+      return Promise.race([ag.catch(() => kopya), sure]);
     })());
     return;
   }

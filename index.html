@@ -4,7 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b1623">
-<meta name="referrer" content="same-origin">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -21,7 +24,7 @@ if(window.PWA){
   navigator.serviceWorker.register('sw.js').catch(function(e){ console.error('Çevrimdışı destek kurulamadı:', e); });
 }
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* ══════════════════════════════════════════════════════
    RESET & ROOT
@@ -674,6 +677,9 @@ body.light-mode .sm-date-arrow{color:#8aa0b4}
 #modal-hat{z-index:110}
 #modal-sifre-onay{z-index:500}
 #modal-odeme{z-index:130}
+/* v39: son bilinen veriler gösterilirken düğmeler kapalıdır */
+body.guncelleniyor #app :is(button,select,input,textarea,a,[onclick],.sb-item){pointer-events:none}
+body.guncelleniyor::after{content:'⟳ Güncelleniyor…';position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9000;background:#0b7a6e;color:#fff;font-size:13px;font-weight:600;padding:7px 16px;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}
 @media(max-width:900px){#modal-odeme{z-index:450} table.mcard td:first-child:not([data-label="#"]){font-size:14px;color:var(--ink)}}
 body[data-rol="satis"] .td-actions .btn-danger,
 body[data-rol="izleyici"] .td-actions .btn,
@@ -1150,7 +1156,7 @@ input:checked + .theme-slider:before{transform:translateX(18px);background:#fff}
         <div class="sb-name">Simay</div>
       </div>
     </div>
-    <div class="sb-tagline">Yatçılık · Muhasebe · v38</div>
+    <div class="sb-tagline">Yatçılık · Muhasebe · v39</div>
   </div>
 
   <nav class="sb-nav">
@@ -2808,11 +2814,34 @@ async function yenidenBaglan(){
   finally{ hideLoading(); }
 }
 
+// ─── v39: hızlı açılış ───────────────────────────────────────────────
+// Açılışta gereken belgeler aynı anda istenir ve açılış bitene kadar ikinci kez indirilmez.
+let _hizli = null;          // belge adı → devam eden okuma
+let _onizleme = false;      // son bilinen veriler gösteriliyor (sunucuya gidilmez, kayıt yapılamaz)
+function belgeOku(ad){ return (_hizli && _hizli[ad]) || belgeRef(ad).get({source:'server'}); }
+function acilisOku(){
+  _hizli = null;
+  if(navigator.onLine === false) return;
+  const h = {};
+  ['yetkiler', 'yil_'+activeYil, 'yil_'+(activeYil-1), 'yil_'+(activeYil+1), 'hatirlatmalar'].forEach(ad=>{ h[ad] = belgeRef(ad).get({source:'server'}); h[ad].catch(()=>{}); });
+  _hizli = h;
+}
+// Bu cihazda önceki açılıştan kalan veri varsa ana ekranı hemen çizer
+async function onizle(){
+  let rol='';
+  try{ rol = localStorage.getItem(ROL_ANAHTAR())||''; if(!ROLLER[rol] || !localStorage.getItem(STORE_KEY+'_'+activeYil)) return false; }catch(e){ return false; }
+  ROL = rol; isReadOnly = true; _onizleme = true;
+  document.body.classList.add('guncelleniyor');
+  try{ rolUygula(); await sayfaAc(sayfaIzin('dashboard') ? 'dashboard' : 'tum-satislar'); return true; }
+  catch(e){ console.error('Önizleme çizilemedi:', e); document.body.classList.remove('guncelleniyor'); return false; }
+  finally{ _onizleme = false; }
+}
 async function dbLoadRaw(yil){
   const y = yil || activeYil;
+  if(_onizleme){ try{ return {...defaultDB(), ...(JSON.parse(localStorage.getItem(STORE_KEY+'_'+y))||{})}; }catch(e){ return defaultDB(); } }
   try {
     if(navigator.onLine === false) throw new Error('Çevrimdışı');
-    const snap = await getDocRef(y).get({source:'server'});
+    const snap = await belgeOku('yil_'+y);
     const ham = snap.exists ? snap.data() : {};
     const d = {...defaultDB(), ..._klon(ham)};
     if(!snap.exists) d.cfg.yil = y;
@@ -2850,20 +2879,19 @@ function clearCYCache(){
   _cyCacheYil = null;
   _cyCacheTime = 0;
   _tumYillar = null;
+  _hizli = null;
 }
 
 // ─── Aktif yıl için yükle + komşu yıllardan cross-year merge ────────
 async function dbLoad(yil){
   const y = yil || activeYil;
-  const d = await dbLoadRaw(y);
-  if(y !== activeYil) return d; // Komşu yıl isteniyorsa merge yapma
+  if(y !== activeYil) return await dbLoadRaw(y); // Komşu yıl isteniyorsa merge yapma
 
   const yilStr = String(y);
-  const prevD = await _getCYDB(y - 1);
-  const nextD = await _getCYDB(y + 1);
+  const [d, prevD, nextD] = await Promise.all([dbLoadRaw(y), _getCYDB(y - 1), _getCYDB(y + 1)]);
   // Komşu yıllardan biri bile yüklenemediyse veri eksiktir → kayda kapat
   if(!_taban.has(prevD) || !_taban.has(nextD)) _taban.delete(d);
-  baglantiUyari(!_taban.has(d));
+  if(!_onizleme) baglantiUyari(!_taban.has(d));
   if(_taban.has(d)) ayarDevral(d, prevD, y);
 
   // Bayat bayrak temizliği: kendi dokümanında _crossYear taşıyan ama orijinali komşuda
@@ -3354,6 +3382,12 @@ function onSimayParaDegis(){
 //  KUR (v36) — kayıtlarda "kur" = 1 Euro'nun o para birimindeki karşılığı
 // ═══════════════════════════════════════════════════════════════════
 const KUR = {USD:0, TRY:0, ts:0};
+// v39: son 24 saatte alınan kur bu cihazda saklanır; açılış kur sitesini beklemez
+const KUR_LS = 'simay_kur';
+function kurYerel(){
+  if(KUR.ts) return;
+  try{ const k = JSON.parse(localStorage.getItem(KUR_LS)||'null'), y = k ? Date.now()-k.ts : -1; if(y>=0 && y<86400000 && k.USD>0 && k.TRY>0) Object.assign(KUR, {USD:k.USD, TRY:k.TRY, ts:k.ts}); }catch(e){}
+}
 async function kurYukle(){
   if(KUR.ts && Date.now()-KUR.ts < 3600000) return true;
   const ac = new AbortController(); const zt = setTimeout(()=>ac.abort(), 5000);
@@ -3361,7 +3395,7 @@ async function kurYukle(){
     const res = await fetch('https://api.exchangerate-api.com/v4/latest/EUR', {signal:ac.signal});
     if(res.ok){
       const d = await res.json();
-      if(d.rates && d.rates.USD>0 && d.rates.TRY>0){ KUR.USD=d.rates.USD; KUR.TRY=d.rates.TRY; KUR.ts=Date.now(); return true; }
+      if(d.rates && d.rates.USD>0 && d.rates.TRY>0){ KUR.USD=d.rates.USD; KUR.TRY=d.rates.TRY; KUR.ts=Date.now(); try{ localStorage.setItem(KUR_LS, JSON.stringify(KUR)); }catch(e){} return true; }
     }
   }catch(e){} finally{ clearTimeout(zt); }
   return false;
@@ -4007,9 +4041,10 @@ function hatDocRef(){ return fbdb.collection('muhasebe').doc('hatirlatmalar'); }
 function hatYerelOku(){ try{ const v=JSON.parse(localStorage.getItem(HAT_LS)||'null'); return v&&Array.isArray(v.items)?v:null; }catch(e){ return null; } }
 function hatYerelYaz(){ try{ localStorage.setItem(HAT_LS, JSON.stringify(HAT)); }catch(e){} }
 async function hatYukle(zorla){
+  if(_onizleme){ HAT = hatYerelOku() || {items:[]}; return; }
   if(_hatLoaded && !zorla) return;
   try{
-    const snap = await hatDocRef().get({source:'server'});
+    const snap = await belgeOku('hatirlatmalar');
     if(snap.exists){ HAT = {items: Array.isArray(snap.data().items)?snap.data().items:[]}; hatYerelYaz(); }
     else { HAT = hatYerelOku() || {items:[]}; }
   }catch(e){
@@ -5864,16 +5899,20 @@ auth.onAuthStateChanged(async (user) => {
     const userEl = document.getElementById('sb-user');
     if(userEl) userEl.textContent = user.email;
     activeYil = new Date().getFullYear();
+    kurYerel();
+    acilisOku();
+    try{
+    loadTheme();
+    if(!await onizle()) showLoading();
     if(!await yetkiYukle()){ await yetkisizCik(); return; }
     isReadOnly = yilKilitli(activeYil);
     rolUygula();
     idleSifirla();
     updateYilSelector();
-    loadTheme();
-    showLoading();
-    const kurIs = kurYukle();
+    const kurEski = KUR.TRY+'/'+KUR.USD, kurIs = kurYukle();
     DB = await dbLoad(activeYil);
-    await kurIs;
+    // Kur yalnızca elde hiç yoksa ve dövizli kayıt varsa beklenir
+    if(!KUR.ts && ['simay','acente','faturalar','giderler'].some(k=>(DB[k]||[]).some(r=>r.para && r.para!=='EUR'))) await kurIs;
     try{
     // Eski kumanya kayıtlarına girisYili ekle (tek seferlik migration)
     if(duzenleyici() && _taban.has(DB) && DB.kumanya && DB.kumanya.some(r=>!r.girisYili)){
@@ -5898,7 +5937,9 @@ auth.onAuthStateChanged(async (user) => {
     document.getElementById('fg-tarih').value = today();
     await sayfaAc(sayfaIzin('dashboard') ? 'dashboard' : 'tum-satislar');
     await updateSidebar();
-    hideLoading();
+    // Kur sonradan değiştiyse açık olan ana ekranı yenile
+    kurIs.then(()=>{ if(KUR.TRY+'/'+KUR.USD!==kurEski && auth.currentUser && !document.querySelector('.modal-bg.open') && document.querySelector('.sb-item.active')?.dataset.page==='dashboard') renderDashboard(); }).catch(e=>console.error(e));
+    } finally { _hizli = null; document.body.classList.remove('guncelleniyor'); hideLoading(); }
   } else {
     // Çıkış yapıldı
     yerelVeriTemizle();
@@ -7890,7 +7931,7 @@ function sayfaIzin(pg){
 async function yetkiYukle(){
   try{
     if(navigator.onLine === false) throw new Error('Çevrimdışı');
-    const s = await belgeRef('yetkiler').get({source:'server'});
+    const s = await belgeOku('yetkiler');
     if(!s.exists){ YETKI = null; ROL = 'yonetici'; }   // liste kurulana kadar v37'deki gibi
     else {
       YETKI = s.data();
