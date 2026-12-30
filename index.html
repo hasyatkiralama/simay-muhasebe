@@ -1156,7 +1156,7 @@ input:checked + .theme-slider:before{transform:translateX(18px);background:#fff}
         <div class="sb-name">Simay</div>
       </div>
     </div>
-    <div class="sb-tagline">Yatçılık · Muhasebe · v40</div>
+    <div class="sb-tagline">Yatçılık · Muhasebe · v41</div>
   </div>
 
   <nav class="sb-nav">
@@ -3161,6 +3161,7 @@ async function switchYear(yil){
   // Filtreleri sıfırla
   simayFilter = 'all';
   acenteFilter = 'all';
+  mobMenu(false);   // telefonda açık menü yeni yılın sayfasını örtmesin
   showLoading();
   DB = await dbLoad(yil);
   buildTekneSelect();
@@ -4545,6 +4546,7 @@ function hatExportICS(){
   });
   L.push('END:VCALENDAR');
   const blob=new Blob([L.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'});
+  if(_iosUygulama()){ dosyaPaylas(blob, 'Simay_Hatirlatmalar.ics'); return; }
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='Simay_Hatirlatmalar.ics';
   document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
   toast(aktif.length+' hatırlatma takvime aktarıldı');
@@ -5648,6 +5650,32 @@ async function resetData(){
 // ═══════════════════════════════════════════════════════════════════
 //  CSV EXPORT
 // ═══════════════════════════════════════════════════════════════════
+// v41: iPhone'da ana ekrandan açılan uygulamada indirme yoktur; dosya "Paylaş" penceresiyle kaydedilir.
+// Bilgisayarda ve tarayıcıda kullanılmaz, orada eskisi gibi indirilir.
+const _iosUygulama = () => _iosMu && _kuruluMu();
+// true yalnızca dosya gerçekten kaydedildiğinde/paylaşıldığında döner; vazgeçilirse false
+function dosyaPaylas(blob, ad){
+  return new Promise(bitti=>{
+    let f = new File([blob], ad, {type:blob.type.split(';')[0]});
+    const olur = x => !!(navigator.share && navigator.canShare && navigator.canShare({files:[x]}));
+    if(!olur(f)) f = new File([blob], ad, {type:'text/plain'});
+    if(!olur(f)){ toast('Bu telefonda dosya kaydedilemiyor. Bilgisayardan deneyin.','err'); bitti(false); return; }
+    const el = document.createElement('div'); el.id = 'dosya-paylas';
+    el.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(5,11,20,.75);display:flex;align-items:flex-end;justify-content:center';
+    el.innerHTML = `<div style="width:100%;max-width:480px;background:var(--bg2);border:1px solid var(--border);border-radius:18px 18px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))">
+      <div style="font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px">📄 Dosya hazır</div>
+      <div style="font-size:13px;color:var(--ink2);line-height:1.5;margin-bottom:16px;word-break:break-word">${esc(ad)}<br>Açılan pencerede <b>Dosyalara Kaydet</b>'i seçin.</div>
+      <button class="btn btn-teal" data-is="kaydet" style="width:100%;justify-content:center;min-height:48px;margin-bottom:8px">Kaydet / Paylaş</button>
+      <button class="btn btn-ghost" data-is="vazgec" style="width:100%;justify-content:center;min-height:44px">Vazgeç</button></div>`;
+    const kapat = s => { el.remove(); bitti(s); };
+    el.querySelector('[data-is=vazgec]').onclick = () => kapat(false);
+    el.querySelector('[data-is=kaydet]').onclick = async () => {
+      try{ await navigator.share({files:[f]}); kapat(true); }
+      catch(e){ if(e.name!=='AbortError') toast('Kaydedilemedi: '+(e.message||e),'err'); }   // pencere açık kalır, yeniden denenebilir
+    };
+    document.body.appendChild(el);
+  });
+}
 // CSV hücresi: özel karakterler bozulmaz, "=" ile başlayan metin Excel'de formül olarak çalışmaz
 function csvM(v){
   let s = String(v==null?'':v).replace(/[\r\n]+/g,' ');
@@ -5657,6 +5685,7 @@ function csvM(v){
 const csvS = n => { const x = Math.round((Number(n)||0)*100)/100; return String(x); };
 const csvT = d => d ? csvM(fmtDate(d)) : '""';
 function csvIndir(csv, ad){
+  if(_iosUygulama()){ dosyaPaylas(new Blob([csv],{type:'text/csv;charset=utf-8'}), ad); return; }
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
   a.download=ad; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
@@ -5789,9 +5818,15 @@ async function yedekIndir(){
     const h = await hatDocRef().get({source:'server'}); if(h.exists) yedek.hatirlatmalar = h.data();
     const mu = await belgeRef('musteriler').get({source:'server'}); if(mu.exists) yedek.musteriler = mu.data();
     const blob = new Blob([JSON.stringify(yedek,null,1)], {type:'application/json'});
+    const ad = 'simay-muhasebe-yedek-' + today() + '-' + new Date().toTimeString().slice(0,5).replace(':','') + '.json';
+    if(_iosUygulama()){
+      const oldu = await dosyaPaylas(blob, ad);
+      toast(oldu ? 'Yedek kaydedildi ✓' : 'Yedek kaydedilmedi', oldu ? 'ok' : 'err');
+      return oldu;
+    }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'simay-muhasebe-yedek-' + today() + '-' + new Date().toTimeString().slice(0,5).replace(':','') + '.json';
+    a.download = ad;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
     toast('Yedek indirildi ✓');
