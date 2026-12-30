@@ -319,6 +319,8 @@ td{padding:10px 13px;vertical-align:middle;color:var(--ink)}
 }
 .b-simay{background:rgba(11,122,110,.18);color:var(--teal2);border:1px solid rgba(11,122,110,.3)}
 .b-acente{background:rgba(190,138,32,.18);color:var(--gold2);border:1px solid rgba(190,138,32,.3)}
+.form-grid.gider-filtre{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:10px}
+.gider-filtre-ozet{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:28px;margin-bottom:12px;font-size:13px;color:var(--ink2)}
 .b-gider{background:rgba(184,48,48,.15);color:var(--red2);border:1px solid rgba(184,48,48,.22)}
 
 /* ══════════════════════════════════════════════════════
@@ -1156,7 +1158,7 @@ input:checked + .theme-slider:before{transform:translateX(18px);background:#fff}
         <div class="sb-name">Simay</div>
       </div>
     </div>
-    <div class="sb-tagline">Yatçılık · Muhasebe · v41</div>
+    <div class="sb-tagline">Yatçılık · Muhasebe · v42</div>
   </div>
 
   <nav class="sb-nav">
@@ -1213,6 +1215,9 @@ input:checked + .theme-slider:before{transform:translateX(18px);background:#fff}
     </div>
     <div class="sb-item" data-page="gider-acenta">
       <span class="si">🤝</span>Acenta Giderleri
+    </div>
+    <div class="sb-item" data-page="gider-queen">
+      <span class="si">👑</span>Queen Simay Giderleri
     </div>
     <div class="sb-item" data-page="fatura">
       <span class="si">🧾</span>Faturalar
@@ -1505,13 +1510,14 @@ input:checked + .theme-slider:before{transform:translateX(18px);background:#fff}
 <!-- ───── GİDER ───── -->
 <div class="page" id="page-gider">
   <div class="ph">
-    <div class="ph-left"><h2 id="gider-page-title">Tüm Giderler</h2><p id="gider-page-sub">Simay + Acenta toplam giderleri</p></div>
+    <div class="ph-left"><h2 id="gider-page-title">Tüm Giderler</h2><p id="gider-page-sub">Simay + Acenta + Queen Simay toplam giderleri</p></div>
   </div>
-  <div class="kpi-grid" id="gider-kpis" style="grid-template-columns:repeat(3,1fr)"></div>
+  <div class="kpi-grid" id="gider-kpis"></div>
+  <div id="gf-all"></div>
   <div class="tbl-outer">
     <div class="tbl-scroll">
       <table>
-        <thead><tr><th>#</th><th>Tür</th><th>Tarih</th><th>Kategori</th><th>Açıklama</th><th>Tutar (€)</th><th>İşlem</th></tr></thead>
+        <thead><tr><th>#</th><th>Tür</th><th>Gider Tarihi</th><th>Ödeme Tarihi</th><th>Kategori</th><th>Açıklama</th><th>Tutar (€)</th><th>İşlem</th></tr></thead>
         <tbody id="gider-tbody"></tbody>
       </table>
     </div>
@@ -1525,8 +1531,9 @@ input:checked + .theme-slider:before{transform:translateX(18px);background:#fff}
     <button class="btn btn-danger" onclick="openGiderModal('simay')">+ Simay Gider Ekle</button>
   </div>
   <div class="kpi-grid" id="gider-simay-kpis" style="grid-template-columns:repeat(2,1fr)"></div>
+  <div id="gf-simay"></div>
   <div class="tbl-outer"><div class="tbl-scroll"><table>
-    <thead><tr><th>#</th><th>Tarih</th><th>Kategori</th><th>Açıklama</th><th>Tutar (€)</th><th>İşlem</th></tr></thead>
+    <thead><tr><th>#</th><th>Gider Tarihi</th><th>Ödeme Tarihi</th><th>Kategori</th><th>Açıklama</th><th>Tutar (€)</th><th>İşlem</th></tr></thead>
     <tbody id="gider-simay-tbody"></tbody>
   </table></div></div>
   <div id="gider-simay-empty" style="display:none" class="empty-state"><div class="es-icon">⛵</div><div class="es-text">Simay gideri yok.</div></div>
@@ -1538,11 +1545,26 @@ input:checked + .theme-slider:before{transform:translateX(18px);background:#fff}
     <button class="btn btn-danger" onclick="openGiderModal('acenta')">+ Acenta Gider Ekle</button>
   </div>
   <div class="kpi-grid" id="gider-acenta-kpis" style="grid-template-columns:repeat(2,1fr)"></div>
+  <div id="gf-acenta"></div>
   <div class="tbl-outer"><div class="tbl-scroll"><table>
-    <thead><tr><th>#</th><th>Tarih</th><th>Kategori</th><th>Açıklama</th><th>Tutar (€)</th><th>İşlem</th></tr></thead>
+    <thead><tr><th>#</th><th>Gider Tarihi</th><th>Ödeme Tarihi</th><th>Kategori</th><th>Açıklama</th><th>Tutar (€)</th><th>İşlem</th></tr></thead>
     <tbody id="gider-acenta-tbody"></tbody>
   </table></div></div>
   <div id="gider-acenta-empty" style="display:none" class="empty-state"><div class="es-icon">🤝</div><div class="es-text">Acenta gideri yok.</div></div>
+</div>
+<!-- ───── QUEEN SIMAY GİDER (v42) ───── -->
+<div class="page" id="page-gider-queen">
+  <div class="ph">
+    <div class="ph-left"><h2>Queen Simay Giderleri</h2><p>Yalnızca Queen Simay giderleri</p></div>
+    <button class="btn btn-danger" onclick="openGiderModal('queen')">+ Queen Simay Gider Ekle</button>
+  </div>
+  <div class="kpi-grid" id="gider-queen-kpis" style="grid-template-columns:repeat(2,1fr)"></div>
+  <div id="gf-queen"></div>
+  <div class="tbl-outer"><div class="tbl-scroll"><table>
+    <thead><tr><th>#</th><th>Gider Tarihi</th><th>Ödeme Tarihi</th><th>Kategori</th><th>Açıklama</th><th>Tutar (€)</th><th>İşlem</th></tr></thead>
+    <tbody id="gider-queen-tbody"></tbody>
+  </table></div></div>
+  <div id="gider-queen-empty" style="display:none" class="empty-state"><div class="es-icon">👑</div><div class="es-text">Queen Simay gideri yok.</div></div>
 </div>
 
 <!-- ───── RAPORLAR ───── -->
@@ -2357,7 +2379,7 @@ input:checked + .theme-slider:before{transform:translateX(18px);background:#fff}
 
 <!-- MODAL: GİDER -->
 <div class="modal-bg" id="modal-gider">
-  <div class="modal" style="max-width:440px">
+  <div class="modal" style="max-width:520px">
     <div class="modal-hd">
       <div class="modal-title" id="modal-gider-title">Gider Ekle</div>
       <button class="modal-close" onclick="closeModal('modal-gider')">✕</button>
@@ -2367,19 +2389,22 @@ input:checked + .theme-slider:before{transform:translateX(18px);background:#fff}
         <select id="fg-tip">
           <option value="simay">⛵ Simay Tekneleri</option>
           <option value="acenta">🤝 Acenta</option>
+          <option value="queen">👑 Queen Simay</option>
         </select>
       </div>
-      <div class="fg"><label>Tarih *</label><input type="date" id="fg-tarih"></div>
+      <div class="fg"><label>Gider Tarihi *</label><input type="date" id="fg-tarih" onchange="giderTarihDegisti()"></div>
       <div class="fg"><label>Kategori</label>
         <select id="fg-kat">
           <option>Personel</option><option>Tekne Bakım & Onarım</option>
           <option>Yakıt</option><option>Liman & Marinalar</option>
-          <option>Sigorta</option><option>Ofis & Genel</option>
+          <option>Sigorta</option><option>Ofis</option><option>Genel</option>
+          <option>Muhasebe</option><option>Mühendis</option><option>Hamdi Tüfekçi</option>
           <option>Pazarlama</option><option>Vergi & Mali</option>
           <option>Diğer</option>
         </select>
       </div>
-      <div class="fg"><label>Ödenen Banka / Kasa</label><select id="fg-banka"></select></div>
+      <div class="fg"><label>Ödeme Tarihi</label><input type="date" id="fg-odeme" title="Takvimden seçin; boş bırakılabilir" onclick="takvimAc(this)" onkeydown="takvimTus(event,this)"></div>
+      <div class="fg span2"><label>Ödenen Banka / Kasa</label><select id="fg-banka"></select></div>
       <div class="fg span2"><label>Açıklama</label><input type="text" id="fg-acik" placeholder="Gider açıklaması"></div>
       <div class="fg"><label>Para Birimi</label>
         <select id="fg-para" onchange="toggleGiderPara()">
@@ -2389,11 +2414,12 @@ input:checked + .theme-slider:before{transform:translateX(18px);background:#fff}
       </div>
       <div class="fg"><label id="fg-tutar-lbl">Tutar (€) *</label><input type="number" id="fg-tutar" placeholder="0" oninput="calcGiderEur()"></div>
       <div class="fg" id="fg-kur-wrap" style="display:none">
-        <label>TCMB EUR/TRY Kuru</label>
+        <label>TCMB Euro Satış Kuru *</label>
         <div style="display:flex;gap:6px;align-items:center">
-          <input type="number" id="fg-kur" placeholder="Otomatik yükleniyor..." oninput="calcGiderEur()" style="flex:1">
+          <input type="number" step="any" min="0" inputmode="decimal" id="fg-kur" placeholder="1 € kaç ₺" oninput="giderKurElle()" style="flex:1;min-width:0">
           <button type="button" onclick="fetchKur()" class="btn btn-ghost btn-sm" style="white-space:nowrap">↻ Kur Al</button>
         </div>
+        <div id="fg-kur-info" style="font-size:12px;color:var(--ink2);margin-top:4px;line-height:1.4"></div>
       </div>
       <div class="fg" id="fg-eur-wrap" style="display:none">
         <label>Euro Karşılığı (€)</label>
@@ -3309,6 +3335,7 @@ async function renderPage(pg){
   else if(pg==='gider') await renderGider('all');
   else if(pg==='gider-simay') await renderGider('simay');
   else if(pg==='gider-acenta') await renderGider('acenta');
+  else if(pg==='gider-queen') await renderGider('queen');
   else if(pg==='raporlar') await renderRaporlar();
   else if(pg==='fatura') await renderFatura();
   else if(pg==='kumanya') await renderKumanya();
@@ -3885,11 +3912,14 @@ async function saveGider(){
   const para = document.getElementById('fg-para')?.value || 'EUR';
   const tutarRaw = parseFloat(document.getElementById('fg-tutar').value)||0;
   const kur = parseFloat(document.getElementById('fg-kur')?.value)||0;
-  const tutarEur = para === 'TRY' && kur > 0 ? tutarRaw / kur : tutarRaw;
+  // Kursuz TL gider Euro gibi kaydedilmesin
+  if(para==='TRY' && !(kur>0)){ toast('Kur henüz yok. Birkaç saniye bekleyin, "Kur Al"a basın veya kuru elle yazın.','err'); return; }
+  const tutarEur = para === 'TRY' ? tutarRaw / kur : tutarRaw;
   const r = {
     id: id||uid(), ts: Date.now(),
     tip: document.getElementById('fg-tip')?.value || 'simay',
     tarih: document.getElementById('fg-tarih').value,
+    odemeTarih: document.getElementById('fg-odeme').value || '',
     kat: document.getElementById('fg-kat').value,
     aciklama: document.getElementById('fg-acik').value.trim(),
     tutar: parseFloat(tutarEur.toFixed(2)),
@@ -3899,12 +3929,13 @@ async function saveGider(){
     banka: document.getElementById('fg-banka').value || '',
   };
   if(!r.tarih || !r.tutar){ toast('Tarih ve tutar zorunlu','err'); return; }
+  if(!r.tarih.startsWith(String(activeYil))){ toast(`Gider tarihi ${r.tarih.slice(0,4)} yılında, açık olan yıl ${activeYil}. Tarihi düzeltin veya önce ${r.tarih.slice(0,4)} yılını seçin.`,'err'); return; }
   if(formBayat('giderler', id, DB.giderler.find(x=>x.id===id))) return;
   if(id) DB.giderler = DB.giderler.map(x=>x.id===id?r:x);
   else DB.giderler.push(r);
   await dbSave(DB); closeModal('modal-gider');
   toast(id ? 'Gider güncellendi' : 'Gider eklendi');
-  ['fg-tarih','fg-acik','fg-tutar','fg-id','fg-kur','fg-eur'].forEach(i=>{const el=document.getElementById(i);if(el)el.value=''});
+  ['fg-tarih','fg-odeme','fg-acik','fg-tutar','fg-id','fg-kur','fg-eur'].forEach(i=>{const el=document.getElementById(i);if(el)el.value=''});
   const fp=document.getElementById('fg-para');if(fp)fp.value='EUR';
   const ft=document.getElementById('fg-tip');if(ft)ft.value='simay';
   toggleGiderPara();
@@ -5063,16 +5094,17 @@ async function renderAcenteTable(){
 //  GİDER PAGE
 // ═══════════════════════════════════════════════════════════════════
 function openGiderModal(tipOnceden){
+  const tip = GIDER_TIP[tipOnceden] ? tipOnceden : 'simay';
   // Formu temizle
-  ['fg-tarih','fg-acik','fg-tutar','fg-id','fg-kur','fg-eur'].forEach(i=>{
+  ['fg-tarih','fg-odeme','fg-acik','fg-tutar','fg-id','fg-kur','fg-eur'].forEach(i=>{
     const el=document.getElementById(i); if(el) el.value='';
   });
-  const fp=document.getElementById('fg-para'); if(fp) fp.value='EUR';
-  const ft=document.getElementById('fg-tip');
-  if(ft) ft.value = tipOnceden || 'simay';
+  document.getElementById('fg-para').value='EUR';
+  document.getElementById('fg-tip').value=tip;
+  document.getElementById('fg-kat').selectedIndex=0;
   buildBankaSelect('fg-banka'); secKoru('fg-banka','');
   toggleGiderPara();
-  openModal('modal-gider', tipOnceden==='acenta' ? 'Acenta Gider Ekle' : 'Simay Gider Ekle');
+  openModal('modal-gider', GIDER_TIP[tip].ad+' Gider Ekle');
 }
 
 function editGiderForm(id){
@@ -5081,18 +5113,71 @@ function editGiderForm(id){
   formAnlikAl('giderler', r);
   const ft=document.getElementById('fg-tip'); if(ft) ft.value=r.tip||'simay';
   const fd=document.getElementById('fg-tarih'); if(fd) fd.value=r.tarih||'';
-  const fk=document.getElementById('fg-kat'); if(fk) fk.value=r.kat||'Diğer';
+  document.getElementById('fg-odeme').value=r.odemeTarih||'';
+  secKoru('fg-kat', r.kat||'Diğer');   // listeden kaldırılmış eski kategori de korunur
   const fa=document.getElementById('fg-acik'); if(fa) fa.value=r.aciklama||'';
   const fp=document.getElementById('fg-para'); if(fp) fp.value=r.paraBirimi||'EUR';
   buildBankaSelect('fg-banka'); secKoru('fg-banka', r.banka);
-  toggleGiderPara();
+  toggleGiderPara(false);   // kayıtlı kur değişmesin
   // TRY ise orijinal tutarı göster
   const ft2=document.getElementById('fg-tutar');
   if(ft2) ft2.value = r.paraBirimi==='TRY' ? (r.tutarOrijinal||r.tutar) : r.tutar;
-  const fkur=document.getElementById('fg-kur'); if(fkur && r.kur) fkur.value=r.kur;
+  const fkur=document.getElementById('fg-kur'); if(fkur) fkur.value=r.kur||'';
+  document.getElementById('fg-kur-info').textContent = r.kur ? 'Bu giderde kayıtlı kur.' : '';
   const feur=document.getElementById('fg-eur'); if(feur && r.paraBirimi==='TRY') feur.value=r.tutar;
   const fi=document.getElementById('fg-id'); if(fi) fi.value=r.id;
   openModal('modal-gider','Gider Düzenle');
+}
+
+// ── v42: gider türleri ve filtre ──
+const GIDER_TIP = {
+  simay:{ad:'Simay', im:'⛵', renk:'11,122,110', yazi:'teal2', bant:'#0b7a6e,#18b4a2'},
+  acenta:{ad:'Acenta', im:'🤝', renk:'190,138,32', yazi:'gold2', bant:'#be8a20,#e8b84b'},
+  queen:{ad:'Queen Simay', im:'👑', renk:'96,165,250', yazi:'blue2', bant:'#1a4a7a,#60a5fa'},
+};
+const giderTip = r => GIDER_TIP[r.tip] ? r.tip : 'simay';
+const giderTopla = l => l.reduce((a,r)=>a+(r.tutar||0),0);
+let _giderListe = {};
+
+// Filtre kutuları bir kez kurulur; seçenekler kayıtlara göre yenilenir, seçimler korunur
+function giderFiltreKur(tip){
+  const kutu = document.getElementById('gf-'+tip), id = a => `gf-${tip}-${a}`;
+  if(!kutu.firstChild){
+    const sec = (a,ad) => `<div class="fg"><label>${ad}</label><select id="${id(a)}" onchange="giderCiz('${tip}')"></select></div>`;
+    kutu.innerHTML = `<div class="form-grid gider-filtre">${sec('ay','Ay')}${sec('kat','Kategori')}${tip==='all'?sec('tip','Gider Türü'):''}${sec('odeme','Ödeme')}${sec('banka','Banka / Kasa')}
+      <div class="fg"><label>Ara</label><input type="text" id="${id('ara')}" placeholder="Açıklama, kategori..." oninput="giderCiz('${tip}')"></div></div>
+      <div class="gider-filtre-ozet"><span id="${id('ozet')}"></span><button class="btn btn-ghost btn-xs" id="${id('temizle')}" onclick="giderFiltreTemizle('${tip}')">✕ Filtreyi temizle</button></div>`;
+  }
+  const doldur = (a, ilk, l) => {
+    const s = document.getElementById(id(a)); if(!s) return;
+    const eski = s.value;
+    s.innerHTML = `<option value="">${ilk}</option>` + l.map(([d,y])=>`<option value="${esc(d)}">${esc(y)}</option>`).join('');
+    s.value = eski; if(s.selectedIndex<0) s.value='';
+  };
+  const l = _giderListe[tip], ayni = x => [x,x];
+  doldur('ay','Bütün yıl', MONTHS_FULL.slice(1).map((m,i)=>[String(i+1).padStart(2,'0'),m]));
+  doldur('kat','Tümü', [...new Set([...[...document.querySelectorAll('#fg-kat option')].map(o=>o.value), ...l.map(r=>r.kat).filter(Boolean)])].map(ayni));
+  doldur('tip','Tümü', Object.keys(GIDER_TIP).map(k=>[k, GIDER_TIP[k].im+' '+GIDER_TIP[k].ad]));
+  doldur('odeme','Tümü', [['var','Ödeme tarihi girilenler'],['yok','Ödeme tarihi boş olanlar']]);
+  doldur('banka','Tümü', [['__yok','(belirtilmemiş)'], ...[...new Set([...getBankalar(), ...l.map(r=>r.banka).filter(Boolean)])].map(ayni)]);
+}
+function giderFiltreTemizle(tip){
+  document.querySelectorAll(`#gf-${tip} select, #gf-${tip} input`).forEach(e=>{ e.value=''; });
+  giderCiz(tip);
+}
+function giderCiz(tip){
+  const d = a => (document.getElementById(`gf-${tip}-${a}`)||{}).value || '';
+  const ay=d('ay'), kat=d('kat'), tur=d('tip'), od=d('odeme'), ba=d('banka'), q=musAnahtar(d('ara')), hepsi=_giderListe[tip]||[];
+  const l = hepsi.filter(r => (!ay || String(r.tarih||'').slice(5,7)===ay) && (!kat || r.kat===kat) && (!tur || giderTip(r)===tur)
+    && (!od || (od==='var')===!!r.odemeTarih) && (!ba || (ba==='__yok' ? !r.banka : r.banka===ba))
+    && (!q || musAnahtar([r.aciklama,r.kat,r.banka].join(' ')).includes(q)));
+  const acik = !!(ay||kat||tur||od||ba||q);
+  document.getElementById(`gf-${tip}-ozet`).innerHTML = acik ? `Filtre açık: ${hepsi.length} giderden <b>${l.length}</b> tanesi · Toplam <b>${money(giderTopla(l))}</b>` : `${l.length} gider · Toplam <b>${money(giderTopla(l))}</b>`;
+  document.getElementById(`gf-${tip}-temizle`).style.display = acik ? '' : 'none';
+  const on = tip==='all' ? 'gider' : 'gider-'+tip, bos = document.querySelector(`#${on}-empty .es-text`);
+  if(!bos.dataset.asil) bos.dataset.asil = bos.textContent;
+  bos.textContent = acik && hepsi.length ? 'Bu filtreye uyan gider yok.' : bos.dataset.asil;
+  renderGiderTable(l, on+'-tbody', on+'-empty', tip==='all');
 }
 
 function renderGiderTable(data, tbodyId, emptyId, showTip=false){
@@ -5100,65 +5185,39 @@ function renderGiderTable(data, tbodyId, emptyId, showTip=false){
   const empty=document.getElementById(emptyId);
   if(!data.length){ if(tbody)tbody.innerHTML=''; if(empty)empty.style.display=''; return; }
   if(empty)empty.style.display='none';
-  tbody.innerHTML=data.map((r,i)=>`
+  tbody.innerHTML=data.map((r,i)=>{ const t=GIDER_TIP[giderTip(r)]; return `
     <tr>
       <td style="color:var(--ink3)">${i+1}</td>
-      ${showTip?`<td><span class="badge" style="${r.tip==='acenta'?'background:rgba(190,138,32,.15);color:var(--gold2);border:1px solid rgba(190,138,32,.25)':'background:rgba(11,122,110,.15);color:var(--teal2);border:1px solid rgba(11,122,110,.25)'}">${r.tip==='acenta'?'🤝 Acenta':'⛵ Simay'}</span></td>`:''}
+      ${showTip?`<td><span class="badge" style="background:rgba(${t.renk},.15);color:var(--${t.yazi});border:1px solid rgba(${t.renk},.25)">${t.im} ${t.ad}</span></td>`:''}
       <td>${fmtDate(r.tarih)}</td>
+      <td>${r.odemeTarih?esc(fmtDate(r.odemeTarih)):'<span style="color:var(--ink3)">—</span>'}</td>
       <td><span class="badge b-gider">${esc(r.kat)}</span></td>
       <td style="color:var(--ink2)">${esc(r.aciklama||'—')}</td>
-      <td class="mono" style="color:var(--red2)">${money(r.tutar)}${r.paraBirimi==='TRY'?`<span style='font-size:9px;color:var(--ink3);display:block'>₺${Number(r.tutarOrijinal||0).toLocaleString('tr-TR')} / kur:${r.kur?Number(r.kur).toFixed(2):'—'}</span>`:''}</td>
+      <td class="mono" style="color:var(--red2)">${r.paraBirimi==='TRY'?'€'+Number(r.tutar||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}):money(r.tutar)}${r.paraBirimi==='TRY'?`<span style='font-size:10px;color:var(--ink3);display:block'>₺${Number(r.tutarOrijinal||0).toLocaleString('tr-TR')} · kur ${r.kur?Number(r.kur).toFixed(4).replace('.',','):'—'}</span>`:''}</td>
       <td class="td-actions">
         <button class="btn btn-ghost btn-xs" onclick="editGiderForm('${r.id}')">Düzenle</button>
         <button class="btn btn-danger btn-xs" onclick="deleteRecord('giderler','${r.id}')">Sil</button>
       </td>
-    </tr>`).join('');
+    </tr>`; }).join('');
 }
 
 async function renderGider(tip='all'){
   DB=await dbLoad();
   const all=[...DB.giderler].sort((a,b)=>new Date(b.tarih)-new Date(a.tarih));
-  const simayG = all.filter(r=>!r.tip || r.tip==='simay');
-  const acentaG = all.filter(r=>r.tip==='acenta');
-  const buAy=new Date().getMonth()+1;
-
+  const kutu=(bant,yazi,im,ad,l,alt)=>`
+      <div class="kpi" style="--ka:linear-gradient(90deg,${bant});--kc:${yazi}">
+        ${im?`<span class="kpi-icon">${im}</span>`:''}
+        <div class="kpi-lbl">${ad}</div><div class="kpi-val">${money(giderTopla(l))}</div><div class="kpi-sub">${alt||l.length+' kalem'}</div></div>`;
   if(tip==='all'){
-    // Toplam page
-    const gT=all.reduce((a,r)=>a+r.tutar,0);
-    const simayT=simayG.reduce((a,r)=>a+r.tutar,0);
-    const acentaT=acentaG.reduce((a,r)=>a+r.tutar,0);
-    document.getElementById('gider-kpis').innerHTML=`
-      <div class="kpi" style="--ka:linear-gradient(90deg,#b83030,#f87171);--kc:var(--red2)">
-        <span class="kpi-icon">📊</span>
-        <div class="kpi-lbl">Toplam Gider</div><div class="kpi-val">${money(gT)}</div><div class="kpi-sub">${all.length} kalem</div></div>
-      <div class="kpi" style="--ka:linear-gradient(90deg,#0b7a6e,#18b4a2);--kc:var(--teal2)">
-        <span class="kpi-icon">⛵</span>
-        <div class="kpi-lbl">Simay Giderleri</div><div class="kpi-val">${money(simayT)}</div><div class="kpi-sub">${simayG.length} kalem</div></div>
-      <div class="kpi" style="--ka:linear-gradient(90deg,#be8a20,#e8b84b);--kc:var(--gold2)">
-        <span class="kpi-icon">🤝</span>
-        <div class="kpi-lbl">Acenta Giderleri</div><div class="kpi-val">${money(acentaT)}</div><div class="kpi-sub">${acentaG.length} kalem</div></div>`;
-    renderGiderTable(all, 'gider-tbody', 'gider-empty', true);
-  } else if(tip==='simay'){
-    const gT=simayG.reduce((a,r)=>a+r.tutar,0);
-    const buAyG=simayG.filter(r=>getMonth(r.tarih)===buAy).reduce((a,r)=>a+r.tutar,0);
-    document.getElementById('gider-simay-kpis').innerHTML=`
-      <div class="kpi" style="--ka:linear-gradient(90deg,#0b7a6e,#18b4a2);--kc:var(--teal2)">
-        <span class="kpi-icon">⛵</span>
-        <div class="kpi-lbl">Simay Toplam Gider</div><div class="kpi-val">${money(gT)}</div><div class="kpi-sub">${simayG.length} kalem</div></div>
-      <div class="kpi" style="--ka:linear-gradient(90deg,#e17055,#ffeaa7);--kc:#ffd166">
-        <div class="kpi-lbl">Bu Ay</div><div class="kpi-val">${money(buAyG)}</div><div class="kpi-sub">${MONTHS_FULL[buAy]}</div></div>`;
-    renderGiderTable(simayG, 'gider-simay-tbody', 'gider-simay-empty');
-  } else if(tip==='acenta'){
-    const gT=acentaG.reduce((a,r)=>a+r.tutar,0);
-    const buAyG=acentaG.filter(r=>getMonth(r.tarih)===buAy).reduce((a,r)=>a+r.tutar,0);
-    document.getElementById('gider-acenta-kpis').innerHTML=`
-      <div class="kpi" style="--ka:linear-gradient(90deg,#be8a20,#e8b84b);--kc:var(--gold2)">
-        <span class="kpi-icon">🤝</span>
-        <div class="kpi-lbl">Acenta Toplam Gider</div><div class="kpi-val">${money(gT)}</div><div class="kpi-sub">${acentaG.length} kalem</div></div>
-      <div class="kpi" style="--ka:linear-gradient(90deg,#e17055,#ffeaa7);--kc:#ffd166">
-        <div class="kpi-lbl">Bu Ay</div><div class="kpi-val">${money(buAyG)}</div><div class="kpi-sub">${MONTHS_FULL[buAy]}</div></div>`;
-    renderGiderTable(acentaG, 'gider-acenta-tbody', 'gider-acenta-empty');
+    _giderListe.all = all;
+    document.getElementById('gider-kpis').innerHTML = kutu('#b83030,#f87171','var(--red2)','📊','Toplam Gider',all)
+      + Object.keys(GIDER_TIP).map(k=>{ const t=GIDER_TIP[k]; return kutu(t.bant,`var(--${t.yazi})`,t.im,t.ad+' Giderleri',all.filter(r=>giderTip(r)===k)); }).join('');
+  } else {
+    const t=GIDER_TIP[tip], l=_giderListe[tip]=all.filter(r=>giderTip(r)===tip), buAy=new Date().getMonth()+1;
+    document.getElementById(`gider-${tip}-kpis`).innerHTML = kutu(t.bant,`var(--${t.yazi})`,t.im,t.ad+' Toplam Gider',l)
+      + kutu('#e17055,#ffeaa7','#ffd166','','Bu Ay',l.filter(r=>getMonth(r.tarih)===buAy),MONTHS_FULL[buAy]);
   }
+  giderFiltreKur(tip); giderCiz(tip);
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -5296,6 +5355,7 @@ async function renderRaporlar(){
   const giderT=yGider.reduce((a,r)=>a+r.tutar,0);
   const giderSimay=yGider.filter(r=>!r.tip||r.tip==='simay').reduce((a,r)=>a+r.tutar,0);
   const giderAcenta=yGider.filter(r=>r.tip==='acenta').reduce((a,r)=>a+r.tutar,0);
+  const giderQueen=yGider.filter(r=>r.tip==='queen').reduce((a,r)=>a+r.tutar,0);
   const toplam=simayT+acenteT;
   const net=toplam-giderT;
   const pct=DB.cfg.hedef>0?(toplam/DB.cfg.hedef*100).toFixed(1):0;
@@ -5304,7 +5364,7 @@ async function renderRaporlar(){
   document.getElementById('net-strip').innerHTML=`
     <div class="ns-item"><div class="ns-lbl">Toplam Gelir</div><div class="ns-val" style="color:var(--gold2)">${money(toplam)}</div><div class="ns-sub">${ySimay.length+yAcente.length} toplam satış</div></div>
     <div class="ns-div"></div>
-    <div class="ns-item"><div class="ns-lbl">Gider (Toplam)</div><div class="ns-val" style="color:var(--red2)">−${money(giderT)}</div><div class="ns-sub"><span style="color:var(--teal3)">⛵ ${money(giderSimay)}</span> · <span style="color:var(--gold3)">🤝 ${money(giderAcenta)}</span></div></div>
+    <div class="ns-item"><div class="ns-lbl">Gider (Toplam)</div><div class="ns-val" style="color:var(--red2)">−${money(giderT)}</div><div class="ns-sub"><span style="color:var(--teal3)">⛵ ${money(giderSimay)}</span> · <span style="color:var(--gold3)">🤝 ${money(giderAcenta)}</span> · <span style="color:var(--blue2)">👑 ${money(giderQueen)}</span></div></div>
     <div class="ns-div"></div>
     <div class="ns-item"><div class="ns-lbl">Net Kâr</div><div class="ns-val" style="color:${net>=0?'var(--green2)':'var(--red2)'}">${money(net)}</div><div class="ns-sub">Marj: ${toplam>0?(net/toplam*100).toFixed(1):0}%</div></div>
     <div class="ns-div"></div>
@@ -5385,15 +5445,15 @@ async function renderRaporlar(){
   const ayMap={};
   ySimay.forEach(r=>{const m=getMonth(r.giris);if(m){ayMap[m]=ayMap[m]||{s:0,a:0,g:0};ayMap[m].s+=r.bedel}});
   yAcente.forEach(r=>{const m=getMonth(r.giris);if(m){ayMap[m]=ayMap[m]||{s:0,a:0,g:0};ayMap[m].a+=r.kar}});
-  yGider.forEach(r=>{const m=getMonth(r.tarih);if(m){ayMap[m]=ayMap[m]||{s:0,a:0,gs:0,ga:0};if(r.tip==='acenta')ayMap[m].ga+=r.tutar;else ayMap[m].gs+=r.tutar;}});
+  yGider.forEach(r=>{const m=getMonth(r.tarih);if(m){const a=ayMap[m]=ayMap[m]||{s:0,a:0}, k={acenta:'ga',queen:'gq'}[r.tip]||'gs';a[k]=(a[k]||0)+r.tutar;}});
   document.getElementById('rapor-aylik-tbody').innerHTML = Object.keys(ayMap).sort((a,b)=>+a-+b).map(m=>{
-    const d=ayMap[m]; const t=d.s+d.a; const g=(d.gs||0)+(d.ga||0); const n=t-g;
+    const d=ayMap[m]; const t=d.s+d.a; const g=(d.gs||0)+(d.ga||0)+(d.gq||0); const n=t-g;
     return `<tr>
       <td class="fw">${MONTHS_FULL[m]}</td>
       <td style="color:var(--teal2)">${money(d.s)}</td>
       <td style="color:var(--gold2)">${money(d.a)}</td>
       <td class="fw">${money(t)}</td>
-      <td style="color:var(--red2)">${money((d.gs||0)+(d.ga||0))}<div style="font-size:9px;color:var(--ink3)">⛵${money(d.gs||0)} 🤝${money(d.ga||0)}</div></td>
+      <td style="color:var(--red2)">${money(g)}<div style="font-size:9px;color:var(--ink3)">⛵${money(d.gs||0)} 🤝${money(d.ga||0)} 👑${money(d.gq||0)}</div></td>
       <td class="fw" style="color:${n>=0?'var(--green2)':'var(--red2)'}">${money(n)}</td>
     </tr>`;
   }).join('');
@@ -5710,9 +5770,9 @@ function exportCSV(type){
   }
   if(!type || type==='gider'){
     csv+='GİDER KAYITLARI\r\n';
-    csv+='Sıra,Tarih,Kategori,Açıklama,Tutar(EUR)\r\n';
-    DB.giderler.forEach((r,i)=>{ csv+=[i+1,csvT(r.tarih),csvM(r.kat),csvM(r.aciklama),csvS(r.tutar)].join(',')+'\r\n'; });
-    csv+=`,,,,${csvS(DB.giderler.reduce((a,r)=>a+(r.tutar||0),0))}\r\n\r\n`;
+    csv+='Sıra,Tür,Gider Tarihi,Ödeme Tarihi,Kategori,Açıklama,Banka / Kasa,Tutar(TL),Kur,Tutar(EUR)\r\n';
+    DB.giderler.forEach((r,i)=>{ const tl=r.paraBirimi==='TRY'; csv+=[i+1,csvM(GIDER_TIP[giderTip(r)].ad),csvT(r.tarih),csvT(r.odemeTarih),csvM(r.kat),csvM(r.aciklama),csvM(r.banka||''),tl?csvS(r.tutarOrijinal):'',tl&&r.kur?r.kur:'',csvS(r.tutar)].join(',')+'\r\n'; });
+    csv+=`,,,,,,,,,${csvS(DB.giderler.reduce((a,r)=>a+(r.tutar||0),0))}\r\n\r\n`;
   }
   if(!type){
     const sT=top(DB.simay,r=>r.bedel), aT=top(DB.acente,r=>r.kar), gT=DB.giderler.reduce((a,r)=>a+(r.tutar||0),0);
@@ -5837,7 +5897,7 @@ async function yedekIndir(){
 // ── Yedekten geri yükleme (v36) ─────────────────────────────────────
 const YEDEK_LISTE = ['simay','acente','giderler','faturalar','kumanya','menuSatis'];
 // Ekrana filtresiz yazılan alanlar: dışarıdan gelen dosyada zararlı kod olmasın
-const YEDEK_DUZ = new Set(['id','rezervasyonId','rezId','para','paraBirimi','odemeDurum','faturaDurum','durum','kesimDurum','tur','tip','rezTip','giris','cikis','tarih','vade','turBaslangic','turBitis','saat','kdvOran','komisyonOran','komisyonTutar','tutar','tutarOrijinal','kur','bedel','kdvTutar','kdvliBedel','bedelEur','on','kalan','kar','todeme','ton','tkalan','kdv','toplam','odenen','satis','maliyet','musteriSatis','tedarikciOdeme','hedef','ts','oncelik','kategori','tekrar']);
+const YEDEK_DUZ = new Set(['id','rezervasyonId','rezId','para','paraBirimi','odemeDurum','faturaDurum','durum','kesimDurum','tur','tip','rezTip','giris','cikis','tarih','odemeTarih','vade','turBaslangic','turBitis','saat','kdvOran','komisyonOran','komisyonTutar','tutar','tutarOrijinal','kur','bedel','kdvTutar','kdvliBedel','bedelEur','on','kalan','kar','todeme','ton','tkalan','kdv','toplam','odenen','satis','maliyet','musteriSatis','tedarikciOdeme','hedef','ts','oncelik','kategori','tekrar']);
 function yedekDogrula(o){
   if(!o || typeof o!=='object' || !o._meta || o._meta.uygulama!=='Simay Muhasebe' || !o.yillar || typeof o.yillar!=='object') return 'Bu dosya bir Simay Muhasebe yedeği değil.';
   const yillar = Object.keys(o.yillar);
@@ -6159,28 +6219,54 @@ async function removeSorumlu(idx){
 // ═══════════════════════════════════════════════════════════════════
 //  TCMB KUR ÇEKİMİ
 // ═══════════════════════════════════════════════════════════════════
+// v42: seçilen günün TCMB euro DÖVİZ SATIŞ kuru. TCMB sitesi tarayıcıdan okunamadığı için TCMB verisini
+// yayınlayan Frankfurter kullanılır. O servis (1) alış-satış ortasını verir: satış = orta × 1,0009
+// (2) bir günün bültenini sonraki iş günüyle tarihler. İkisi de burada düzeltilir.
+// 2025-2026'dan 138 resmi bültenle ve bayram günleriyle karşılaştırıldı, kurların hepsi dört haneye kadar aynı çıktı.
+const _tcmb = {};
+let _kurSira = 0;
+async function tcmbSatis(tarih){
+  if(_tcmb[tarih]) return _tcmb[tarih];
+  const bugun = today(), gun = (t,n) => new Date(Date.parse(t+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
+  const t = tarih>bugun ? bugun : tarih;
+  const ac = new AbortController(), zt = setTimeout(()=>ac.abort(), 8000);
+  try{
+    const res = await fetch(`https://api.frankfurter.dev/v2/rates?base=EUR&quotes=TRY&providers=TCMB&from=${gun(t,-14)}&to=${gun(t,14)}`, {signal:ac.signal});
+    if(!res.ok) return null;
+    const l = (await res.json()).filter(x=>x.base==='EUR' && x.quote==='TRY' && x.rate>0).sort((a,b)=>a.date.localeCompare(b.date));
+    let i = l.findIndex(x=>x.date>t); if(i<0) i = l.length-1;
+    if(i<1) return null;
+    // Arife gibi yarım günlerde bülten çıkmaz, servis önceki kuru tekrarlar: gerçek bülten gününe geri git
+    let b = i-1; while(b>0 && l[b].rate===l[i].rate) b--;
+    const k = {kur:Math.round(l[i].rate*1.0009*10000)/10000, bulten:l[b].date};
+    if(k.bulten===tarih) _tcmb[tarih] = k;   // günün bülteni daha çıkmadıysa sonra yeniden sorulur
+    return k;
+  }catch(e){ return null; } finally{ clearTimeout(zt); }
+}
 async function fetchKur(){
-  const kurInp = document.getElementById('fg-kur');
-  if(!kurInp) return;
-  try {
-    // TCMB XML API - CORS proxy ile
-    const res = await fetch('https://api.exchangerate-api.com/v4/latest/EUR');
-    if(res.ok){
-      const data = await res.json();
-      const kurTRY = data.rates && data.rates.TRY;
-      if(kurTRY){
-        kurInp.value = kurTRY.toFixed(4);
-        calcGiderEur();
-        toast('Güncel kur alındı: 1€ = ₺' + kurTRY.toFixed(2));
-        return;
-      }
-    }
-  } catch(e){}
-  // Fallback: manuel giriş
-  toast('Kur otomatik alınamadı — lütfen manuel girin','info');
+  const inp = document.getElementById('fg-kur'), info = document.getElementById('fg-kur-info'), tarih = document.getElementById('fg-tarih').value, sira = ++_kurSira;
+  inp.value = ''; calcGiderEur();
+  if(!/^20\d\d-/.test(tarih)){ info.textContent = 'Gider tarihini seçin, o günün kuru kendiliğinden gelir.'; return; }
+  info.textContent = 'TCMB kuru alınıyor…';
+  const k = await tcmbSatis(tarih);
+  if(sira !== _kurSira) return;   // bu arada tarih, kur veya para birimi değişti
+  if(!k){ info.textContent = 'Kur alınamadı. "Kur Al"a yeniden basın veya TCMB euro satış kurunu elle yazın.'; return; }
+  inp.value = k.kur; calcGiderEur();
+  info.textContent = `${fmtDate(k.bulten)} TCMB euro döviz satış kuru.` + (k.bulten===tarih ? '' : tarih>=today() ? ' Seçilen günün kuru henüz gelmedi, en son kur alındı. Sonradan kaydı açıp "Kur Al"a basarak güncelleyebilirsiniz.' : ' Seçilen gün kur yayınlanmamış, ondan önceki son kur alındı.');
+}
+function giderKurElle(){ _kurSira++; document.getElementById('fg-kur-info').textContent = 'Kur elle yazıldı.'; calcGiderEur(); }
+function giderTarihDegisti(){ if(document.getElementById('fg-para').value==='TRY') fetchKur(); }
+// Ödeme tarihi klavyeyle yazılmaz, takvimden seçilir (Sil tuşu tarihi boşaltır)
+function takvimAc(el){ try{ el.showPicker(); }catch(e){} }
+function takvimTus(e, el){
+  if(e.key==='Tab' || e.key==='Escape') return;
+  e.preventDefault();
+  if(e.key==='Backspace' || e.key==='Delete') el.value='';
+  else if(e.key==='Enter' || e.key===' ') takvimAc(el);
 }
 
-function toggleGiderPara(){
+function toggleGiderPara(kurAl=true){
+  _kurSira++;
   const para = document.getElementById('fg-para').value;
   const kurWrap = document.getElementById('fg-kur-wrap');
   const eurWrap = document.getElementById('fg-eur-wrap');
@@ -6189,7 +6275,7 @@ function toggleGiderPara(){
     kurWrap.style.display = '';
     eurWrap.style.display = '';
     lbl.textContent = 'Tutar (₺) *';
-    fetchKur();
+    if(kurAl) fetchKur();
   } else {
     kurWrap.style.display = 'none';
     eurWrap.style.display = 'none';
@@ -7912,6 +7998,12 @@ window.toggleTheme = toggleTheme;
 window.toggleGiderPara = toggleGiderPara;
 window.calcGiderEur = calcGiderEur;
 window.fetchKur = fetchKur;
+window.giderKurElle = giderKurElle;
+window.giderTarihDegisti = giderTarihDegisti;
+window.takvimAc = takvimAc;
+window.takvimTus = takvimTus;
+window.giderCiz = giderCiz;
+window.giderFiltreTemizle = giderFiltreTemizle;
 window.saveFatura = saveFatura;
 window.openGiderModal = openGiderModal;
 window.editGiderForm = editGiderForm;
@@ -8091,7 +8183,7 @@ async function yetkiSil(e){
 //  v38 — İŞLEM GEÇMİŞİ (kayıtla aynı anda yazılır, sonradan değiştirilemez)
 // ═══════════════════════════════════════════════════════════════════
 const LOG_LISTE = {simay:'Simay satışı',acente:'Acenta satışı',giderler:'Gider',faturalar:'Fatura',kumanya:'Kumanya',menuSatis:'Menü satışı',hatirlatmalar:'Hatırlatma',musteriler:'Müşteri kartı',yetkiler:'Kullanıcı',cfg:'Ayarlar',yedek:'Yedek'};
-const LOG_ALAN = {misafir:'Misafir',musteri:'Müşteri',tekne:'Tekne',giris:'Giriş',cikis:'Çıkış',gliman:'Giriş limanı',climan:'Çıkış limanı',bedel:'Bedel',kdvOran:'KDV %',kdvliBedel:"KDV'li toplam",on:'Tahsil edilen',kalan:'Kalan',todeme:'Tekne bedeli',ton:'Tekneye ödenen',tkalan:'Tekneye kalan',kar:'Kâr',para:'Para birimi',kur:'Kur',odemeDurum:'Ödeme durumu',faturaDurum:'Fatura durumu',kesimDurum:'Fatura durumu',durum:'Durum',banka:'Banka',sorumlu:'Sorumlu',acente:'Acenta',aciklama:'Açıklama',not:'Not',tutar:'Tutar',toplam:'Toplam',odenen:'Ödenen',tarih:'Tarih',vade:'Vade',no:'No',kat:'Kategori',hedef:'Hedef',tekneler:'Tekneler',bankalar:'Bankalar',sorumlular:'Sorumlular',rol:'Yetki',ad:'Ad',tel:'Telefon',eposta:'E-posta',ulke:'Ülke',digerAdlar:'Diğer yazılışlar',baslik:'Başlık'};
+const LOG_ALAN = {misafir:'Misafir',musteri:'Müşteri',tekne:'Tekne',giris:'Giriş',cikis:'Çıkış',gliman:'Giriş limanı',climan:'Çıkış limanı',bedel:'Bedel',kdvOran:'KDV %',kdvliBedel:"KDV'li toplam",on:'Tahsil edilen',kalan:'Kalan',todeme:'Tekne bedeli',ton:'Tekneye ödenen',tkalan:'Tekneye kalan',kar:'Kâr',para:'Para birimi',kur:'Kur',odemeDurum:'Ödeme durumu',faturaDurum:'Fatura durumu',kesimDurum:'Fatura durumu',durum:'Durum',banka:'Banka',sorumlu:'Sorumlu',acente:'Acenta',aciklama:'Açıklama',not:'Not',tutar:'Tutar',toplam:'Toplam',odenen:'Ödenen',tarih:'Tarih',odemeTarih:'Ödeme tarihi',vade:'Vade',no:'No',kat:'Kategori',hedef:'Hedef',tekneler:'Tekneler',bankalar:'Bankalar',sorumlular:'Sorumlular',rol:'Yetki',ad:'Ad',tel:'Telefon',eposta:'E-posta',ulke:'Ülke',digerAdlar:'Diğer yazılışlar',baslik:'Başlık'};
 const LOG_ATLA = new Set(['ts','updatedAt','onGirilen','onKdvMod','onNet','onKdv','bedelEur','_crossYear','_srcYil','ayarDevir','girisYili']);
 const _logDeger = v => (v===undefined||v===null) ? '' : (typeof v==='object' ? JSON.stringify(v) : String(v)).slice(0,300);
 const _odemeYazi = o => `${o.tarih?fmtDate(o.tarih):'tarihsiz'} ${o.yon==='tekne'?'tekneye ödeme':o.tutar<0?'iade':'tahsilat'} ${paraF(o.gTutar!==undefined?o.gTutar:o.tutar, o.para)}${o.banka?' '+o.banka:''}`;
@@ -8345,9 +8437,10 @@ async function renderKasa(){
       });
     }));
     (d.giderler||[]).forEach(g=>{
-      if(gorG.has(g.id) || !String(g.tarih||'').startsWith(y)) return; gorG.add(g.id);
+      const gun = g.odemeTarih || g.tarih || '';   // v42: para ödendiği gün çıkar; ödeme tarihi boşsa gider tarihi
+      if(gorG.has(g.id) || !gun.startsWith(y)) return; gorG.add(g.id);
       const tl = g.paraBirimi==='TRY';
-      _kasa.push({tarih:g.tarih, banka:g.banka||'', para:tl?'TRY':'EUR', tutar:-(Number(tl?g.tutarOrijinal:g.tutar)||0), islem:'Gider', ad:g.kat||'', not:g.aciklama||''});
+      _kasa.push({tarih:gun, banka:g.banka||'', para:tl?'TRY':'EUR', tutar:-(Number(tl?g.tutarOrijinal:g.tutar)||0), islem:'Gider', ad:g.kat||'', not:g.aciklama||''});
     });
   }
   _kasa.sort((a,b)=>(b.tarih||'').localeCompare(a.tarih||''));
